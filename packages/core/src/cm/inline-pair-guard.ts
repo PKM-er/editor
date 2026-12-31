@@ -1,4 +1,4 @@
-import { Extension } from "@codemirror/state";
+import { findClusterBreak, type Extension } from "@codemirror/state";
 import { syntaxTree } from "@codemirror/language";
 import type { SyntaxNode } from "@lezer/common";
 import { EditorView, keymap } from "@codemirror/view";
@@ -49,17 +49,22 @@ export function createInlinePairGuardKeymap(): Extension {
                 const { innerFrom, innerTo } = innerBounds(node)!;
 
                 // 光标在闭标记外右侧（例如 `**123**|`）按退格：删掉内部最后一个字符，不毁坏隐藏闭标记
-                if (pos === node.to) {
-                    if (innerTo - innerFrom <= 1) {
+                if (pos === node.to || pos === innerTo) {
+                    // 按可见字符删除，避免拆开代理对、组合音标和 ZWJ 表情。
+                    const text = view.state.sliceDoc(innerFrom, innerTo);
+                    const from = innerFrom + findClusterBreak(text, text.length, false);
+                    if (from === innerFrom) {
                         view.dispatch({
                             changes: { from: node.from, to: node.to, insert: "" },
                             selection: { anchor: node.from },
                         });
-                    } else {
+                    } else if (pos === node.to) {
                         view.dispatch({
-                            changes: { from: innerTo - 1, to: innerTo, insert: "" },
-                            selection: { anchor: innerTo - 1 },
+                            changes: { from, to: innerTo },
+                            selection: { anchor: from },
                         });
+                    } else {
+                        return false;
                     }
                     return true;
                 }
@@ -68,14 +73,6 @@ export function createInlinePairGuardKeymap(): Extension {
                     const innerText = view.state.doc.sliceString(innerFrom, innerTo);
                     view.dispatch({
                         changes: { from: node.from, to: node.to, insert: innerText },
-                        selection: { anchor: node.from },
-                    });
-                    return true;
-                }
-                // 节点只剩 1 个字符且光标在其后按退格：整组清干净不留空 `****`
-                if (innerTo - innerFrom === 1 && pos === innerTo) {
-                    view.dispatch({
-                        changes: { from: node.from, to: node.to, insert: "" },
                         selection: { anchor: node.from },
                     });
                     return true;
@@ -96,26 +93,21 @@ export function createInlinePairGuardKeymap(): Extension {
                 const { innerFrom, innerTo } = innerBounds(node)!;
 
                 // 光标在开标记外左侧（例如 `|**123**`）按 Delete：删内部首字符，不毁坏开标记
-                if (pos === node.from) {
-                    if (innerTo - innerFrom <= 1) {
+                if (pos === node.from || pos === innerFrom) {
+                    const to = innerFrom + findClusterBreak(view.state.sliceDoc(innerFrom, innerTo), 0);
+                    if (to === innerTo) {
                         view.dispatch({
                             changes: { from: node.from, to: node.to, insert: "" },
                             selection: { anchor: node.from },
                         });
-                    } else {
+                    } else if (pos === node.from) {
                         view.dispatch({
-                            changes: { from: innerFrom, to: innerFrom + 1, insert: "" },
+                            changes: { from: innerFrom, to },
                             selection: { anchor: node.from },
                         });
+                    } else {
+                        return false;
                     }
-                    return true;
-                }
-                // 节点只剩 1 个字符且光标在其前按 Delete：整组清干净
-                if (innerTo - innerFrom === 1 && pos === innerFrom) {
-                    view.dispatch({
-                        changes: { from: node.from, to: node.to, insert: "" },
-                        selection: { anchor: node.from },
-                    });
                     return true;
                 }
                 return false;
