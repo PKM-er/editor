@@ -1,0 +1,41 @@
+{
+    "name": "@pkmer/extension-link",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：链接所见即所得、点击打开、悬浮编辑 URL",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@lezer/common": "^1.5.7",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@lezer/common": "^1.5.7",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

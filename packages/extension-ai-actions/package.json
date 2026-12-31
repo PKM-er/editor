@@ -1,0 +1,39 @@
+{
+    "name": "@pkmer/extension-ai-actions",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：选区 AI 操作（润色 / 扩展 / 总结 / 续写 / 翻译），由宿主提供执行回调",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

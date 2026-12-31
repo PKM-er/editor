@@ -1,0 +1,174 @@
+/* 只读态表格：去掉编辑态内边距 */
+.pkmer-cm-table-block[data-readonly="true"] {
+    padding-top: 0;
+    padding-left: 0;
+}
+
+.pkmer-cm-table-block[data-readonly="true"] .pkmer-table-shell {
+    display: block;
+}
+
+/* ==========================================================================
+ * 原生表格微交互（线头 Lucide `+` 原位插行列 + 琥珀金引导线 + 右/底快捷加行列条）
+ * ========================================================================== */
+.pkmer-cm-table-block {
+    /* margin: 0.75rem 0; */
+    margin: 0;
+    padding-top: 10px;
+    /* padding-left: 10px; */
+}
+
+/* .pkmer-table-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-rows: auto 20px;
+    gap: 4px;
+    align-items: stretch;
+} */
+
+.pkmer-table-stage {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+}
+
+.pkmer-table-handles-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* 线头微小圆形 Lucide `+` 按钮：平时隐身，悬停表格时轻柔淡入，悬停按钮本身高亮品牌琥珀金 */
+.pkmer-table-line-plus {
+    position: absolute;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--border, 38 20% 87%));
+    background-color: hsl(var(--background, 40 28% 97%));
+    color: hsl(var(--muted-foreground, 33 10% 42%));
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+        opacity 140ms ease,
+        transform 140ms ease,
+        background-color 140ms ease,
+        border-color 140ms ease,
+        color 140ms ease;
+}
+
+.pkmer-table-line-plus-col {
+    top: -10px;
+    transform: translateX(-50%) scale(0.88);
+}
+
+.pkmer-table-line-plus-row {
+    left: -10px;
+    transform: translateY(-50%) scale(0.88);
+}
+
+.pkmer-cm-table-block:hover .pkmer-table-line-plus {
+    opacity: 0.45;
+}
+
+.pkmer-table-line-plus:hover,
+.pkmer-table-line-plus:focus-visible {
+    opacity: 1 !important;
+    border-color: hsl(var(--brand, 38 96% 49%));
+    background-color: hsl(var(--brand, 38 96% 49%));
+    color: hsl(var(--brand-foreground, 30 11% 6%));
+    outline: none;
+}
+
+.pkmer-table-line-plus-col:hover,
+.pkmer-table-line-plus-col:focus-visible {
+    transform: translateX(-50%) scale(1.04);
+}
+
+.pkmer-table-line-plus-row:hover,
+.pkmer-table-line-plus-row:focus-visible {
+    transform: translateY(-50%) scale(1.04);
+}
+
+/* 悬停线头 `+` 按钮时的 2px 品牌琥珀金插入引导线 */
+.pkmer-table-insert-guide {
+    position: absolute;
+    pointer-events: none;
+    background-color: hsl(var(--brand, 38 96% 49%));
+    border-radius: 9999px;
+    z-index: 12;
+}
+
+.pkmer-table-insert-guide-v {
+    transform: translateX(-1px);
+}
+
+.pkmer-table-insert-guide-h {
+    transform: translateY(-1px);
+}
+
+/* 右侧竖向加列条 & 底边横向加行条 */
+.pkmer-table-edge-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px dashed transparent;
+    background-color: transparent;
+    color: hsl(var(--muted-foreground, 33 10% 42%));
+    cursor: pointer;
+    opacity: 0;
+    transition:
+        opacity 150ms ease,
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.pkmer-table-edge-col {
+    position: absolute;
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: fit-content;
+    height: 36px;
+    padding: 2px;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.pkmer-table-edge-row {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: fit-content;
+    padding: 2px;
+    margin: 0 auto;
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.pkmer-cm-table-block:hover .pkmer-table-edge-btn,
+.pkmer-cm-table-block:focus-within .pkmer-table-edge-btn {
+    opacity: 0.7;
+    background-color: hsl(var(--muted, 38 20% 93%) / 0.55);
+    border-color: hsl(var(--border, 38 20% 87%) / 0.8);
+}
+
+.pkmer-table-edge-btn:hover,
+.pkmer-table-edge-btn:focus-visible {
+    opacity: 1 !important;
+    background-color: hsl(var(--brand, 38 96% 49%) / 0.14) !important;
+    border-color: hsl(var(--brand, 38 96% 49%) / 0.45) !important;
+    color: hsl(var(--brand-ink, 36 90% 38%)) !important;
+    outline: none;
+}

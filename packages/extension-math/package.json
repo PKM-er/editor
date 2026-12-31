@@ -1,0 +1,40 @@
+{
+    "name": "@pkmer/extension-math",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：行内与块级 LaTeX 公式，KaTeX 按需加载",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "katex": "^0.16.21",
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "katex": "^0.16.21",
+        "lucide-react": "^0.468.0",
+        "react-dom": "^19.0.0"
+    }
+}

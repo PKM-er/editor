@@ -1,0 +1,25 @@
+{
+    "name": "@pkmer/extension-html-to-md",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：HTML 转 Markdown（基于 turndown，保留 Callout / 表格 / 公式等方言）",
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "turndown": "^7.2.0"
+    },
+    "devDependencies": {
+        "@types/turndown": "^5.0.5"
+    }
+}

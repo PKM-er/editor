@@ -1,0 +1,10 @@
+@import "./tailwind.css";
+/*
+ * 编辑器核心样式入口，按层叠顺序引入四个部分：
+ * preflight（base 层）→ 主题 token 接线 → Tailwind 工具类 → 手写规则（不进层级，优先级最高）。
+ * tailwind.css 必须最先引入：其中 @tailwind base 的位置决定各 @layer base 块的输出位置。
+ */
+@import "./tailwind.css";
+@import "./preflight.css";
+@import "./app.css";
+@import "./index.css";

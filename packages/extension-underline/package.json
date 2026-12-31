@@ -1,0 +1,34 @@
+{
+    "name": "@pkmer/extension-underline",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：下划线（<u>文本</u>）",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react-dom": "^19.0.0"
+    }
+}

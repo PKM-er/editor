@@ -1,0 +1,43 @@
+{
+    "name": "@pkmer/extension-date",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：@ 菜单插入日期 / 时间，带日历选择器",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "dayjs": "1.11.19",
+        "lucide-react": "^0.468.0",
+        "react-day-picker": "^9.5.1"
+    },
+    "peerDependencies": {
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-ui": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "@pkmer/extension-ui": "workspace:*",
+        "dayjs": "1.11.19",
+        "lucide-react": "^0.468.0",
+        "react": "^19.0.0",
+        "react-day-picker": "^9.5.1",
+        "react-dom": "^19.0.0"
+    }
+}

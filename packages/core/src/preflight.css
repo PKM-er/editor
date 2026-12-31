@@ -1,0 +1,353 @@
+/*
+ * 带作用域的 Tailwind preflight：所有规则限定在 .pkmer-editor-root 内，不向宿主页面泄漏。
+ * 前缀包在 :where() 里，特指度与全局 preflight 相同，宿主样式和各包的 Tailwind 工具类照常可以覆盖它。
+ * 由 Tailwind 的 preflight 输出经选择器加前缀得到；升级 Tailwind 后如需同步，
+ * 用 `@tailwind base;` 的输出按同样规则重新生成即可。
+ */
+@layer base {
+
+    /* 根节点自身：字体、行高、外边距不在这里定，继承宿主页面的排版。 */
+    .pkmer-editor-root {
+        -webkit-text-size-adjust: 100%;
+        -moz-tab-size: 4;
+        tab-size: 4;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :where(.pkmer-editor-root) *,
+    :where(.pkmer-editor-root) ::before,
+    :where(.pkmer-editor-root) ::after {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgb(59 130 246 / 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+    }
+
+    :where(.pkmer-editor-root) ::backdrop {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgb(59 130 246 / 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+    }
+
+    :where(.pkmer-editor-root) *,
+    :where(.pkmer-editor-root) ::before,
+    :where(.pkmer-editor-root) ::after {
+        box-sizing: border-box;
+
+        border-width: 0;
+
+        border-style: solid;
+
+        border-color: #e5e7eb;
+    }
+
+    :where(.pkmer-editor-root) ::before,
+    :where(.pkmer-editor-root) ::after {
+        --tw-content: "";
+    }
+
+    :where(.pkmer-editor-root) hr {
+        height: 0;
+        color: inherit;
+        border-top-width: 1px;
+    }
+
+    :where(.pkmer-editor-root) abbr:where([title]) {
+        text-decoration: underline dotted;
+    }
+
+    :where(.pkmer-editor-root) h1,
+    :where(.pkmer-editor-root) h2,
+    :where(.pkmer-editor-root) h3,
+    :where(.pkmer-editor-root) h4,
+    :where(.pkmer-editor-root) h5,
+    :where(.pkmer-editor-root) h6 {
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    :where(.pkmer-editor-root) a {
+        color: inherit;
+        text-decoration: inherit;
+    }
+
+    :where(.pkmer-editor-root) b,
+    :where(.pkmer-editor-root) strong {
+        font-weight: bolder;
+    }
+
+    :where(.pkmer-editor-root) code,
+    :where(.pkmer-editor-root) kbd,
+    :where(.pkmer-editor-root) samp,
+    :where(.pkmer-editor-root) pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        font-size: 1em;
+    }
+
+    :where(.pkmer-editor-root) small {
+        font-size: 80%;
+    }
+
+    :where(.pkmer-editor-root) sub,
+    :where(.pkmer-editor-root) sup {
+        font-size: 75%;
+        line-height: 0;
+        position: relative;
+        vertical-align: baseline;
+    }
+
+    :where(.pkmer-editor-root) sub {
+        bottom: -0.25em;
+    }
+
+    :where(.pkmer-editor-root) sup {
+        top: -0.5em;
+    }
+
+    :where(.pkmer-editor-root) table {
+        text-indent: 0;
+        border-color: inherit;
+        border-collapse: collapse;
+    }
+
+    :where(.pkmer-editor-root) button,
+    :where(.pkmer-editor-root) input,
+    :where(.pkmer-editor-root) optgroup,
+    :where(.pkmer-editor-root) select,
+    :where(.pkmer-editor-root) textarea {
+        font-family: inherit;
+        font-feature-settings: inherit;
+        font-variation-settings: inherit;
+        font-size: 100%;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        margin: 0;
+        padding: 0;
+    }
+
+    :where(.pkmer-editor-root) button,
+    :where(.pkmer-editor-root) select {
+        text-transform: none;
+    }
+
+    :where(.pkmer-editor-root) button,
+    :where(.pkmer-editor-root) input:where([type="button"]),
+    :where(.pkmer-editor-root) input:where([type="reset"]),
+    :where(.pkmer-editor-root) input:where([type="submit"]) {
+        -webkit-appearance: button;
+        background-color: transparent;
+        background-image: none;
+    }
+
+    :where(.pkmer-editor-root) :-moz-focusring {
+        outline: auto;
+    }
+
+    :where(.pkmer-editor-root) :-moz-ui-invalid {
+        box-shadow: none;
+    }
+
+    :where(.pkmer-editor-root) progress {
+        vertical-align: baseline;
+    }
+
+    :where(.pkmer-editor-root) ::-webkit-inner-spin-button,
+    :where(.pkmer-editor-root) ::-webkit-outer-spin-button {
+        height: auto;
+    }
+
+    :where(.pkmer-editor-root) [type="search"] {
+        -webkit-appearance: textfield;
+        outline-offset: -2px;
+    }
+
+    :where(.pkmer-editor-root) ::-webkit-search-decoration {
+        -webkit-appearance: none;
+    }
+
+    :where(.pkmer-editor-root) ::-webkit-file-upload-button {
+        -webkit-appearance: button;
+        font: inherit;
+    }
+
+    :where(.pkmer-editor-root) summary {
+        display: list-item;
+    }
+
+    :where(.pkmer-editor-root) blockquote,
+    :where(.pkmer-editor-root) dl,
+    :where(.pkmer-editor-root) dd,
+    :where(.pkmer-editor-root) h1,
+    :where(.pkmer-editor-root) h2,
+    :where(.pkmer-editor-root) h3,
+    :where(.pkmer-editor-root) h4,
+    :where(.pkmer-editor-root) h5,
+    :where(.pkmer-editor-root) h6,
+    :where(.pkmer-editor-root) hr,
+    :where(.pkmer-editor-root) figure,
+    :where(.pkmer-editor-root) p,
+    :where(.pkmer-editor-root) pre {
+        margin: 0;
+    }
+
+    :where(.pkmer-editor-root) fieldset {
+        margin: 0;
+        padding: 0;
+    }
+
+    :where(.pkmer-editor-root) legend {
+        padding: 0;
+    }
+
+    :where(.pkmer-editor-root) ol,
+    :where(.pkmer-editor-root) ul,
+    :where(.pkmer-editor-root) menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    :where(.pkmer-editor-root) dialog {
+        padding: 0;
+    }
+
+    :where(.pkmer-editor-root) textarea {
+        resize: vertical;
+    }
+
+    :where(.pkmer-editor-root) input::placeholder,
+    :where(.pkmer-editor-root) textarea::placeholder {
+        opacity: 1;
+        color: #9ca3af;
+    }
+
+    :where(.pkmer-editor-root) button,
+    :where(.pkmer-editor-root) [role="button"] {
+        cursor: pointer;
+    }
+
+    :where(.pkmer-editor-root) :disabled {
+        cursor: default;
+    }
+
+    :where(.pkmer-editor-root) img,
+    :where(.pkmer-editor-root) svg,
+    :where(.pkmer-editor-root) video,
+    :where(.pkmer-editor-root) canvas,
+    :where(.pkmer-editor-root) audio,
+    :where(.pkmer-editor-root) iframe,
+    :where(.pkmer-editor-root) embed,
+    :where(.pkmer-editor-root) object {
+        display: block;
+        vertical-align: middle;
+    }
+
+    :where(.pkmer-editor-root) img,
+    :where(.pkmer-editor-root) video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    :where(.pkmer-editor-root) [hidden]:where(:not([hidden="until-found"])) {
+        display: none;
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "name": "@pkmer/extension-ui",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器的基础 UI 原语（基于 Radix 的 shadcn 风格组件），供工具栏、菜单、图库等扩展共用",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "@radix-ui/react-dialog": "^1.1.15",
+        "@radix-ui/react-label": "^2.1.1",
+        "@radix-ui/react-popover": "^1.1.4",
+        "@radix-ui/react-select": "^2.1.4",
+        "@radix-ui/react-slot": "^1.2.3",
+        "@radix-ui/react-tabs": "^1.1.2",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

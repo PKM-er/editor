@@ -1,0 +1,11 @@
+{
+    "name": "@pkmer/extension-tailwind",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Pkmer 编辑器各包共享的 Tailwind 预设（颜色 / 圆角 token 映射）",
+    "type": "module",
+    "main": "./index.js",
+    "exports": {
+        ".": "./index.js"
+    }
+}

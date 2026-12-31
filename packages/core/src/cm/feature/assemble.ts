@@ -1,0 +1,27 @@
+import type { EditorState, Extension } from "@codemirror/state";
+import { createMarkdownLanguageExtension } from "../markdown-syntax";
+import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSyntax } from "./feature";
+
+/**
+ * 把扩展数组装配进编辑器：
+ * 先收集各功能在解析器层面的贡献（语法扩展、代码语言加载器）建好 Markdown 语言，
+ * 再把扩展数组本体存进状态，供 Callout 这类会创建嵌套子编辑器的功能继承。
+ */
+export function assembleFeatures(extensions: readonly Extension[]): Extension {
+    const { syntax, codeLanguages } = collectFeatures(extensions);
+    return [
+        createMarkdownLanguageExtension({ syntax, codeLanguages }),
+        markdownSyntax.of(syntax),
+        codeLanguages ? markdownCodeLanguages.of(codeLanguages) : [],
+        inheritedExtensions.of(extensions),
+        ...extensions,
+    ];
+}
+
+/**
+ * 嵌套子编辑器（如 Callout 正文）应安装的扩展：与父编辑器完全一致的功能集合，
+ * 包括同一套 Markdown 解析器配置。调用方只需再补上自己的编排层（live preview 等）。
+ */
+export function inheritedFeatureExtensions(state: EditorState): Extension {
+    return assembleFeatures(state.facet(inheritedExtensions));
+}

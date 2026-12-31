@@ -1,0 +1,405 @@
+/* 只读态标注块：图标按钮不可交互 */
+.pkmer-cm-callout-block[data-readonly="true"] .pkmer-callout-icon-btn {
+    cursor: default;
+}
+
+.pkmer-cm-callout-block[data-readonly="true"] .pkmer-callout-icon-btn:hover {
+    background-color: transparent;
+}
+
+.pkmer-cm-callout-block[data-readonly="true"] .pkmer-callout-fold-btn[data-explicit="false"] {
+    display: none;
+}
+
+/* ==========================================================================
+ * Obsidian 官方标准 Callout 样式（CM6 Live Preview 与只读视图 100% 同源共享）
+ * 严格遵循 Obsidian 默认主题：柔和圆角 10% 色块、无硬左边框、官方 13 类亮/暗自适应 RGB、
+ * 图标 + 彩色粗体标题 + 仅可折叠时在标题右侧呈现 chevron 折叠箭 + 完整富文本正文。
+ * ========================================================================== */
+.pkmer-callout {
+    --pkmer-callout-rgb: var(--color-blue-rgb, 8, 109, 221);
+    position: relative;
+    /* margin: 0.65rem 0; */
+    margin: 0;
+    padding: 0.75rem 0.9rem 0.75rem 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(var(--pkmer-callout-rgb), 0.14);
+    background-color: rgba(var(--pkmer-callout-rgb), 0.1);
+}
+
+/* 13 种 Obsidian 官方一级类型 + 全部别名映射 */
+.pkmer-callout[data-callout-canonical="note"],
+.pkmer-callout[data-callout-type="note"] {
+    --pkmer-callout-rgb: var(--color-blue-rgb, 8, 109, 221);
+}
+
+.pkmer-callout[data-callout-canonical="abstract"],
+.pkmer-callout[data-callout-type="abstract"],
+.pkmer-callout[data-callout-type="summary"],
+.pkmer-callout[data-callout-type="tldr"] {
+    --pkmer-callout-rgb: var(--color-cyan-rgb, 0, 191, 188);
+}
+
+.pkmer-callout[data-callout-canonical="info"],
+.pkmer-callout[data-callout-type="info"] {
+    --pkmer-callout-rgb: var(--color-blue-rgb, 8, 109, 221);
+}
+
+.pkmer-callout[data-callout-canonical="todo"],
+.pkmer-callout[data-callout-type="todo"] {
+    --pkmer-callout-rgb: var(--color-blue-rgb, 8, 109, 221);
+}
+
+.pkmer-callout[data-callout-canonical="tip"],
+.pkmer-callout[data-callout-type="tip"],
+.pkmer-callout[data-callout-type="hint"],
+.pkmer-callout[data-callout-type="important"] {
+    --pkmer-callout-rgb: var(--color-cyan-rgb, 0, 191, 188);
+}
+
+.pkmer-callout[data-callout-canonical="success"],
+.pkmer-callout[data-callout-type="success"],
+.pkmer-callout[data-callout-type="check"],
+.pkmer-callout[data-callout-type="done"] {
+    --pkmer-callout-rgb: var(--color-green-rgb, 8, 185, 78);
+}
+
+.pkmer-callout[data-callout-canonical="question"],
+.pkmer-callout[data-callout-type="question"],
+.pkmer-callout[data-callout-type="help"],
+.pkmer-callout[data-callout-type="faq"] {
+    --pkmer-callout-rgb: var(--color-orange-rgb, 236, 117, 0);
+}
+
+.pkmer-callout[data-callout-canonical="warning"],
+.pkmer-callout[data-callout-type="warning"],
+.pkmer-callout[data-callout-type="caution"],
+.pkmer-callout[data-callout-type="attention"] {
+    --pkmer-callout-rgb: var(--color-orange-rgb, 236, 117, 0);
+}
+
+.pkmer-callout[data-callout-canonical="failure"],
+.pkmer-callout[data-callout-type="failure"],
+.pkmer-callout[data-callout-type="fail"],
+.pkmer-callout[data-callout-type="missing"] {
+    --pkmer-callout-rgb: var(--color-red-rgb, 233, 49, 71);
+}
+
+.pkmer-callout[data-callout-canonical="danger"],
+.pkmer-callout[data-callout-type="danger"],
+.pkmer-callout[data-callout-type="error"] {
+    --pkmer-callout-rgb: var(--color-red-rgb, 233, 49, 71);
+}
+
+.pkmer-callout[data-callout-canonical="bug"],
+.pkmer-callout[data-callout-type="bug"] {
+    --pkmer-callout-rgb: var(--color-red-rgb, 233, 49, 71);
+}
+
+.pkmer-callout[data-callout-canonical="example"],
+.pkmer-callout[data-callout-type="example"] {
+    --pkmer-callout-rgb: var(--color-purple-rgb, 120, 82, 238);
+}
+
+.pkmer-callout[data-callout-canonical="quote"],
+.pkmer-callout[data-callout-type="quote"],
+.pkmer-callout[data-callout-type="cite"] {
+    --pkmer-callout-rgb: 158, 158, 158;
+}
+
+.pkmer-callout .pkmer-callout-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.94em;
+    font-weight: 600;
+    color: rgb(var(--pkmer-callout-rgb));
+    line-height: 1.4;
+    list-style: none;
+}
+
+.pkmer-callout-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: rgb(var(--pkmer-callout-rgb));
+}
+
+.pkmer-callout-icon-btn {
+    border: none;
+    background: transparent;
+    padding: 2px;
+    margin: -2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.pkmer-callout-icon-btn:hover {
+    background-color: rgba(var(--pkmer-callout-rgb), 0.16);
+}
+
+.pkmer-callout-title-inner {
+    min-width: 0;
+    line-height: 1.4;
+    /* Don't inherit CodeMirror's source-line white-space rules. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pkmer-callout-title-field {
+    min-width: 0;
+}
+
+.pkmer-callout-title-field[data-editing] {
+    flex: 1 1 0;
+}
+
+.pkmer-callout-title-field > [hidden] {
+    display: none;
+}
+
+.pkmer-cm-callout-block:not([data-readonly="true"]) .pkmer-callout-title-preview {
+    cursor: text;
+}
+
+.pkmer-callout-title-preview:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.pkmer-callout-title-preview a[href] {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.pkmer-callout-title-default {
+    color: rgba(var(--pkmer-callout-rgb), 0.72);
+}
+
+/* 镜像和 textarea 必须使用相同的字体和断行规则。 */
+.pkmer-callout-title-editor {
+    position: relative;
+}
+
+.pkmer-callout-title-sizer,
+.pkmer-callout-title-input {
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.pkmer-callout-title-sizer {
+    visibility: hidden;
+    user-select: none;
+}
+
+.pkmer-callout-title-input {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    color: inherit;
+    resize: none;
+    overflow: hidden;
+}
+
+.pkmer-callout-title-input::placeholder {
+    color: rgba(var(--pkmer-callout-rgb), 0.72);
+    font-weight: 600;
+}
+
+.pkmer-callout-title-inner code {
+    font-size: 0.85em;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgba(var(--pkmer-callout-rgb), 0.12);
+}
+
+.pkmer-callout-fold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: rgb(var(--pkmer-callout-rgb));
+    opacity: 0.8;
+    transition:
+        transform 150ms ease,
+        opacity 150ms ease,
+        background-color 150ms ease;
+}
+
+.pkmer-callout-fold-btn {
+    border: none;
+    background: transparent;
+    padding: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pkmer-callout-fold-btn[data-explicit="false"] {
+    opacity: 0;
+}
+
+.pkmer-cm-callout-block:hover .pkmer-callout-fold-btn[data-explicit="false"],
+.pkmer-callout-fold-btn:focus-visible {
+    opacity: 0.55;
+}
+
+.pkmer-callout-fold-btn:hover {
+    opacity: 1 !important;
+    background-color: rgba(var(--pkmer-callout-rgb), 0.14);
+}
+
+.pkmer-callout-title:hover .pkmer-callout-fold {
+    opacity: 1;
+}
+
+/* 收起态 chevron 朝右，展开态 chevron 朝下（1:1 对齐 Obsidian） */
+details.pkmer-callout:not([open]) > summary.pkmer-callout-title .pkmer-callout-fold,
+.pkmer-callout[data-callout-fold="collapsed"] > .pkmer-callout-title .pkmer-callout-fold {
+    transform: rotate(-90deg);
+}
+
+.pkmer-callout-content {
+    margin-top: 0.45rem;
+    font-size: 0.96em;
+    line-height: 1.7;
+    color: hsl(var(--foreground, 30 12% 11%));
+}
+
+/* Callout 内嵌子 CM6 所见即所得正文紧贴对齐，零多余外边距 */
+.pkmer-callout-nested-editor .cm-editor {
+    background: transparent;
+    font-size: 1em;
+    line-height: 1.7;
+}
+
+.pkmer-callout-nested-editor .cm-content {
+    padding: 0 !important;
+}
+
+.pkmer-callout-nested-editor .cm-line {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.pkmer-callout-content > :first-child {
+    margin-top: 0 !important;
+}
+
+.pkmer-callout-content > :last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Reserve space for the delete button so it never covers a wrapped line or the fold control. */
+.pkmer-callout-edit-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: auto;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: rgb(var(--pkmer-callout-rgb));
+    opacity: 0;
+    cursor: pointer;
+    transition:
+        opacity 150ms ease,
+        background-color 150ms ease;
+}
+
+.pkmer-cm-callout-block:hover .pkmer-callout-edit-btn,
+.pkmer-callout-edit-btn:focus-visible {
+    opacity: 0.72;
+}
+
+.pkmer-callout-edit-btn:hover {
+    opacity: 1 !important;
+    background-color: rgba(var(--pkmer-callout-rgb), 0.16);
+}
+
+/* 点击图标弹出的 13 种 Obsidian 类型快捷选择网格 */
+.pkmer-callout-type-picker {
+    position: absolute;
+    left: 12px;
+    top: 38px;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    /* width: 296px; */
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid hsl(var(--border, 38 20% 87%));
+    background-color: hsl(var(--popover, 40 35% 99%));
+    color: hsl(var(--popover-foreground, 30 12% 11%));
+    box-shadow: var(--shadow-float, 0 12px 32px -8px rgba(0, 0, 0, 0.14));
+}
+
+.pkmer-callout-type-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 6px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 500;
+    color: inherit;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease,
+        border-color 120ms ease;
+}
+
+.pkmer-callout-type-option:hover,
+.pkmer-callout-type-option[data-active="true"] {
+    background-color: rgba(var(--opt-rgb), 0.14);
+    border-color: rgba(var(--opt-rgb), 0.3);
+}
+
+.pkmer-callout-type-option-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: rgb(var(--opt-rgb));
+}
+
+.pkmer-callout-type-option-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* 光标进入 Callout 原位展开编辑时的柔和色块行提示 */
+.cm-line.cm-md-callout-editing-line {
+    background-color: rgba(var(--pkmer-callout-rgb, 8, 109, 221), 0.08);
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+.cm-line.cm-md-callout-editing-first {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding-top: 6px !important;
+}
+
+.cm-line.cm-md-callout-editing-last {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding-bottom: 6px !important;
+}

@@ -1,0 +1,45 @@
+{
+    "name": "@pkmer/extension-md-to-html",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：Markdown 转 HTML（unified 管线：GFM、==高亮==、图片尺寸、公式、Callout、#tag）",
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "@r4ai/remark-callout": "0.6.2",
+        "devlop": "^1.1.0",
+        "micromark-util-chunked": "^2.0.1",
+        "micromark-util-resolve-all": "^2.0.1",
+        "micromark-util-symbol": "^2.0.1",
+        "rehype-raw": "^7.0.0",
+        "rehype-sanitize": "^6.0.0",
+        "rehype-stringify": "^10.0.0",
+        "remark-breaks": "^4.0.0",
+        "remark-emoji": "^5.0.1",
+        "remark-gfm": "^4.0.0",
+        "remark-math": "^6.0.0",
+        "remark-parse": "^11.0.0",
+        "remark-rehype": "^11.1.0",
+        "unified": "^11.0.4",
+        "unist-util-visit": "^5.0.0"
+    },
+    "devDependencies": {
+        "@types/hast": "^3.0.4",
+        "@types/mdast": "^4.0.4",
+        "@types/unist": "^3.0.3",
+        "mdast-util-from-markdown": "^2.0.2",
+        "mdast-util-to-markdown": "^2.1.2",
+        "micromark-util-types": "^2.0.1"
+    }
+}

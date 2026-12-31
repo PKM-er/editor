@@ -1,0 +1,37 @@
+{
+    "name": "@pkmer/extension-table",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：GFM 表格块内编辑器（单元格直编、增删行列、对齐、右键菜单）",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    }
+}

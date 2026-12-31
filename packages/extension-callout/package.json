@@ -1,0 +1,41 @@
+{
+    "name": "@pkmer/extension-callout",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：Obsidian Callout 块内嵌套编辑器、类型选择与右键菜单",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "@pkmer/extension-md-to-html": "workspace:*",
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/commands": "^6.11.2",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/commands": "^6.11.2",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react-dom": "^19.0.0"
+    }
+}

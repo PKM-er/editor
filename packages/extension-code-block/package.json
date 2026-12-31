@@ -1,0 +1,40 @@
+{
+    "name": "@pkmer/extension-code-block",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：围栏代码块，带语言栏、复制按钮与按需加载的语法高亮",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "@codemirror/language-data": "^6.5.2",
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/language-data": "^6.5.2",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react-dom": "^19.0.0"
+    }
+}

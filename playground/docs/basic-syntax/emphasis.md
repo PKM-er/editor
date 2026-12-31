@@ -1,0 +1,51 @@
+## Emphasis
+
+You can add emphasis by making text bold or italic.
+
+### Bold
+
+To bold text, add two asterisks or underscores before and after a word or phrase. To bold the middle of a word for emphasis, add two asterisks without spaces around the letters.
+
+I just love **bold text**.
+I just love **bold text**.
+Love**is**bold
+
+Markdown applications don’t agree on how to handle underscores in the middle of a word. For compatibility, use asterisks to bold the middle of a word for emphasis.
+
+### Italic
+
+To italicize text, add one asterisk or underscore before and after a word or phrase. To italicize the middle of a word for emphasis, add one asterisk without spaces around the letters.
+
+Italicized text is the _cat's meow_.
+Italicized text is the _cat's meow_.
+A*cat*meow
+
+Markdown applications don’t agree on how to handle underscores in the middle of a word. For compatibility, use asterisks to italicize the middle of a word for emphasis.
+
+| ✅ Do this | ❌ Don't do this |
+| -- | -- |
+| A*cat*meow | A_cat_meow |
+
+### Bold and Italic
+
+To emphasize text with bold and italics at the same time, add three asterisks or underscores before and after a word or phrase. To bold and italicize the middle of a word for emphasis, add three asterisks without spaces around the letters.
+
+| Markdown | HTML | Rendered Output |
+| -- | -- | -- |
+| This text is **_really important_**. | This text is <em><strong>really important</strong></em>. | This text is really important. |
+| This text is **_really important_**. | This text is <em><strong>really important</strong></em>. | This text is really important. |
+| This text is **_really important_**. | This text is <em><strong>really important</strong></em>. | This text is really important. |
+| This text is **_really important_**. | This text is <em><strong>really important</strong></em>. | This text is really important. |
+| This is really**_very_**important text. | This is really<em><strong>very</strong></em>important text. | This is reallyveryimportant text. |
+
+Note: The order of the em and strong tags might be reversed depending on the Markdown processor you're using.
+Bold and Italic Best Practices
+
+Markdown applications don’t agree on how to handle underscores in the middle of a word. For compatibility, use asterisks to bold and italicize the middle of a word for emphasis.
+
+| ✅ Do this | ❌ Don't do this |
+| -- | -- |
+| This is really**_very_**important text. | This is really**_very_**important text. |
+
+> [!note] Note
+> The order of the em and strong tags might be reversed depending on the Markdown processor you're using.

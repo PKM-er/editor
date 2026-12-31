@@ -1,0 +1,40 @@
+{
+    "name": "@pkmer/extension-code",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：行内代码（`代码`）所见即所得",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "lucide-react": "^0.468.0"
+    },
+    "peerDependencies": {
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/view": "^6.44.3",
+        "@lezer/highlight": "^1.2.5",
+        "@pkmer/extension-core": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/language": "^6.13.1",
+        "@codemirror/view": "^6.44.3",
+        "@lezer/highlight": "^1.2.5",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "lucide-react": "^0.468.0",
+        "react-dom": "^19.0.0"
+    }
+}

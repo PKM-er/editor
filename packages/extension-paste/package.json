@@ -1,0 +1,33 @@
+{
+    "name": "@pkmer/extension-paste",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：粘贴与拖放（图片上传、富文本 HTML 转 Markdown、URL 转链接）",
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {},
+    "peerDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-html-to-md": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
+        "@pkmer/extension-html-to-md": "workspace:*",
+        "react-dom": "^19.0.0"
+    }
+}

@@ -1,0 +1,129 @@
+/* 读写模式共享 CodeMirror 排版。 */
+.pkmer-cm-editor .cm-editor {
+    width: 100%;
+    min-height: inherit;
+    background: transparent;
+}
+
+.pkmer-cm-editor .cm-scroller {
+    overflow: visible;
+}
+
+.cm-editor.cm-readonly-mode .cm-content {
+    caret-color: transparent;
+}
+
+.cm-editor.cm-readonly-mode .cm-cursor,
+.cm-editor.cm-readonly-mode .cm-cursorLayer {
+    display: none;
+}
+
+/* ==========================================================================
+ * 统一可扩展编辑器场景右键菜单（暖墨亮/暗双模自适应）
+ * ========================================================================== */
+.pkmer-cm-context-menu {
+    position: fixed;
+    z-index: 120;
+    min-width: 184px;
+    max-width: 260px;
+    padding: 4px;
+    border-radius: 0.55rem;
+    border: 1px solid hsl(var(--border, 38 20% 87%));
+    background-color: hsl(var(--popover, 40 35% 99%));
+    color: hsl(var(--popover-foreground, 30 12% 11%));
+    box-shadow: var(--shadow-float, 0 12px 32px -8px rgba(0, 0, 0, 0.16));
+    user-select: none;
+}
+
+.pkmer-cm-context-menu-sep {
+    height: 1px;
+    margin: 4px 6px;
+    background-color: hsl(var(--border, 38 20% 87%) / 0.8);
+}
+
+.pkmer-cm-context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 110ms ease,
+        color 110ms ease;
+}
+
+.pkmer-cm-context-menu-item:hover:not(:disabled),
+.pkmer-cm-context-menu-item:focus-visible:not(:disabled) {
+    background-color: hsl(var(--accent, 38 26% 90%));
+    color: hsl(var(--accent-foreground, 30 12% 11%));
+    outline: none;
+}
+
+.pkmer-cm-context-menu-item[data-danger="true"] {
+    color: hsl(var(--destructive, 0 72% 51%));
+}
+
+.pkmer-cm-context-menu-item[data-danger="true"]:hover:not(:disabled),
+.pkmer-cm-context-menu-item[data-danger="true"]:focus-visible:not(:disabled) {
+    background-color: hsl(var(--destructive, 0 72% 51%) / 0.12);
+    color: hsl(var(--destructive, 0 72% 51%));
+}
+
+.pkmer-cm-context-menu-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pkmer-cm-context-menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.pkmer-cm-context-menu-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pkmer-cm-context-menu-check {
+    display: inline-flex;
+    color: hsl(var(--brand-ink, 36 90% 38%));
+    flex-shrink: 0;
+}
+
+.pkmer-cm-context-menu-shortcut {
+    font-size: 11px;
+    color: hsl(var(--muted-foreground, 33 10% 42%));
+    flex-shrink: 0;
+}
+
+.pkmer-cm-context-menu-arrow {
+    display: inline-flex;
+    color: hsl(var(--muted-foreground, 33 10% 42%));
+    flex-shrink: 0;
+}
+
+.pkmer-cm-context-submenu {
+    z-index: 125;
+    max-height: min(360px, 75vh);
+    overflow-y: auto;
+}
+
+.pkmer-cm-context-menu-custom {
+    padding: 4px;
+}

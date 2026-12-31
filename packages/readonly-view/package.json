@@ -1,0 +1,39 @@
+{
+    "name": "@pkmer/extension-readonly-view",
+    "version": "0.0.0",
+    "description": "Pkmer 编辑器：把 Markdown 渲染为静态 HTML 的只读视图（unified 管线，公式懒加载 KaTeX）",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs"
+    },
+    "dependencies": {
+        "@pkmer/extension-md-to-html": "workspace:*"
+    },
+    "peerDependencies": {
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-md-to-html": "workspace:*",
+        "@pkmer/extension-callout": "workspace:*",
+        "@pkmer/extension-math": "workspace:*",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@pkmer/extension-callout": "workspace:*",
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-math": "workspace:*",
+        "@pkmer/extension-tailwind": "workspace:*",
+        "react": "^19.0.0"
+    }
+}

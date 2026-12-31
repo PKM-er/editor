@@ -1,0 +1,11 @@
+/* 主题 token 接线。前缀包在 :where() 里，限定在编辑器根节点内且不抬高特指度，也不向宿主页面泄漏。 */
+@layer base {
+    :where(.pkmer-editor-root) * {
+        border-color: hsl(var(--border));
+    }
+
+    :where(.pkmer-editor-root) button,
+    :where(.pkmer-editor-root) input {
+        color: hsl(var(--foreground));
+    }
+}

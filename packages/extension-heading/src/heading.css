@@ -1,0 +1,7 @@
+/* 刚敲下 `#` / `##` 尚未敲空格时保持正文字号，避免输入 #标签 时先变大再缩小 */
+.cm-line.cm-md-pending-hash,
+.cm-line.cm-md-pending-hash * {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+}
