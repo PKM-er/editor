@@ -7,6 +7,7 @@ export function underline(): EditorFeature {
         id: "underline",
         marker: "<u>",
         markerEnd: "</u>",
+        key: "Mod-u",
         label: { zh: "下划线", en: "Underline" },
         icon: Underline,
         order: 22,

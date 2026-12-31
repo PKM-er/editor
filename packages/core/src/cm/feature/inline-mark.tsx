@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import type { Extension } from "@codemirror/state";
 import type { MarkdownConfig } from "@lezer/markdown";
 import { Decoration, EditorView, keymap } from "@codemirror/view";
-import { toggleInlineWrap } from "../formatting-commands";
+import { toggleInlineWrap, toggleInlineWrapForShortcut } from "../formatting-commands";
 import { defineFeature, type EditorFeature } from "./feature";
 import { formatStateContributors, selectionHasWrap } from "./format-state";
 import {
@@ -77,7 +77,8 @@ export function defineInlineMark(spec: InlineMarkSpec): EditorFeature {
                       {
                           key: spec.key,
                           run: (view) => {
-                              toggle(view);
+                              if (view.state.readOnly || !view.state.facet(EditorView.editable)) return false;
+                              toggleInlineWrapForShortcut(view, marker, markerEnd);
                               return true;
                           },
                       },

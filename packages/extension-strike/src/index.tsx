@@ -9,6 +9,7 @@ export function strike(): EditorFeature {
         id: "strike",
         node: "Strikethrough",
         marker: "~~",
+        key: "Mod-Shift-x",
         label: { zh: "删除线", en: "Strikethrough" },
         icon: Strikethrough,
         order: 24,

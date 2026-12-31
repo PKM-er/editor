@@ -1,4 +1,5 @@
 import { isolateHistory, redo, undo } from "@codemirror/commands";
+import type { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 
 /**
@@ -10,12 +11,72 @@ import { EditorView } from "@codemirror/view";
  * 对当前选区切换行内包裹标记（如 `**` / `*` / `~~` / `==` / `` ` `` / `<u>`...`</u>`）。
  */
 export function toggleInlineWrap(view: EditorView, left: string, right: string = left): void {
-    const { from, to } = view.state.selection.main;
+    toggleInlineWrapRange(view, left, right);
+}
+
+type InlineRange = { from: number; to: number };
+let chineseWordSegmenter: Intl.Segmenter | undefined;
+
+function wordContainingCursor(state: EditorState, pos: number, left: string, right: string): InlineRange | undefined {
+    const word = state.wordAt(pos);
+    if (!word || pos <= word.from || pos >= word.to) return;
+
+    const text = state.sliceDoc(word.from, word.to);
+    if (!/\p{Script=Han}/u.test(text) || typeof Intl.Segmenter !== "function") return word;
+
+    // Existing delimiters give a more reliable range than re-segmenting the isolated Chinese text.
+    if (hasAdjacentWrap(state, word, left, right, true)) return word;
+
+    chineseWordSegmenter ??= new Intl.Segmenter("zh", { granularity: "word" });
+    const offset = pos - word.from;
+    const segment = chineseWordSegmenter.segment(text).containing(offset);
+    if (!segment?.isWordLike || offset === segment.index) return;
+    const from = word.from + segment.index;
+    return { from, to: from + segment.segment.length };
+}
+
+/** Use the current word only for keyboard shortcuts, not toolbar or bubble actions. */
+export function toggleInlineWrapForShortcut(view: EditorView, left: string, right: string): void {
+    const selection = view.state.selection.main;
+    const word = selection.empty ? wordContainingCursor(view.state, selection.head, left, right) : undefined;
+    toggleInlineWrapRange(view, left, right, word);
+}
+
+function hasAdjacentWrap(
+    state: EditorState,
+    { from, to }: InlineRange,
+    left: string,
+    right: string,
+    checkStarRuns: boolean,
+): boolean {
+    const before = state.sliceDoc(Math.max(0, from - left.length), from);
+    const after = state.sliceDoc(to, to + right.length);
+    if (before !== left || after !== right) return false;
+    if (!checkStarRuns || left !== right || (left !== "*" && left !== "**")) return true;
+
+    // A matched run of three stars wraps the word in both bold and italic.
+    const opening = state.sliceDoc(Math.max(0, from - 4), from).match(/\*+$/)?.[0].length;
+    const closing = state.sliceDoc(to, to + 4).match(/^\*+/)?.[0].length;
+    return opening === closing && (opening === left.length || opening === 3);
+}
+
+function toggleInlineWrapRange(view: EditorView, left: string, right: string, word?: InlineRange): void {
+    const selection = view.state.selection.main;
+    const { from, to } = word ?? selection;
+    const cursorOffset = word ? selection.head - from : undefined;
+    const innerSelection = (start: number, end: number) =>
+        cursorOffset === undefined ? { anchor: start, head: end } : { anchor: start + cursorOffset };
+    const annotations = word ? isolateHistory.of("full") : undefined;
     const doc = view.state.doc;
     const selected = doc.sliceString(from, to);
 
     // 情况 1：选区本身已带包裹符号
-    if (selected.startsWith(left) && selected.endsWith(right) && selected.length >= left.length + right.length) {
+    if (
+        !word &&
+        selected.startsWith(left) &&
+        selected.endsWith(right) &&
+        selected.length >= left.length + right.length
+    ) {
         const inner = selected.slice(left.length, selected.length - right.length);
         view.dispatch({
             changes: { from, to, insert: inner },
@@ -26,15 +87,14 @@ export function toggleInlineWrap(view: EditorView, left: string, right: string =
     }
 
     // 情况 2：选区紧邻外部就是包裹符号
-    const before = from >= left.length ? doc.sliceString(from - left.length, from) : "";
-    const after = to + right.length <= doc.length ? doc.sliceString(to, to + right.length) : "";
-    if (before === left && after === right) {
+    if (hasAdjacentWrap(view.state, { from, to }, left, right, word !== undefined)) {
         view.dispatch({
             changes: [
                 { from: from - left.length, to: from, insert: "" },
                 { from: to, to: to + right.length, insert: "" },
             ],
-            selection: { anchor: from - left.length, head: to - left.length },
+            selection: innerSelection(from - left.length, to - left.length),
+            annotations,
         });
         view.focus();
         return;
@@ -43,10 +103,10 @@ export function toggleInlineWrap(view: EditorView, left: string, right: string =
     // 情况 3：添加包裹符号（空选区时光标落入中间）
     const wrapped = `${left}${selected}${right}`;
     const anchor = from + left.length;
-    const head = anchor + selected.length;
     view.dispatch({
         changes: { from, to, insert: wrapped },
-        selection: { anchor, head },
+        selection: innerSelection(anchor, anchor + selected.length),
+        annotations,
         scrollIntoView: true,
     });
     view.focus();
