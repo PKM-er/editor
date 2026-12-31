@@ -1,8 +1,8 @@
 import { EditorView } from "@codemirror/view";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createUploadAndPasteExtension, uploadAndInsertImageFile } from "../upload-and-paste";
-import { CmVoiceInputButton } from "../voice-input";
+import { createUploadAndPasteExtension, uploadAndInsertImageFile } from "@pkmer/extension-paste";
+import { CmVoiceInputButton } from "@pkmer/extension-voice-input";
 
 describe("媒体插入时保护选区", () => {
     const file = new File(["test"], "test.png", { type: "image/png" });

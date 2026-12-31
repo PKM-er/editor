@@ -1,4 +1,3 @@
-import "./styles.css";
 import { useState } from "react";
 import { Decoration, EditorView } from "@codemirror/view";
 import { Table as TableIcon } from "lucide-react";

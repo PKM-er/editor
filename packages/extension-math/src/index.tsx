@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView, keymap } from "@codemirror/view";
 import { Sigma } from "lucide-react";
 import {

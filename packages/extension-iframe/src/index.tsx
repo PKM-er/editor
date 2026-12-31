@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration } from "@codemirror/view";
 import {
     blockMatchers,

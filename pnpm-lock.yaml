@@ -38,6 +38,9 @@ importers:
       '@lezer/markdown':
         specifier: ^1.8.3
         version: 1.8.3
+      '@pkmer/editor':
+        specifier: workspace:*
+        version: link:packages/editor
       '@pkmer/extension-ai-actions':
         specifier: workspace:*
         version: link:packages/extension-ai-actions
@@ -228,6 +231,93 @@ importers:
       jsdom-testing-mocks:
         specifier: ^1.13.1
         version: 1.17.0
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.1(react@19.3.1)
+
+  packages/editor:
+    dependencies:
+      '@pkmer/extension-ai-autocomplete':
+        specifier: workspace:*
+        version: link:../extension-ai-autocomplete
+      '@pkmer/extension-blockquote':
+        specifier: workspace:*
+        version: link:../extension-blockquote
+      '@pkmer/extension-bold':
+        specifier: workspace:*
+        version: link:../extension-bold
+      '@pkmer/extension-callout':
+        specifier: workspace:*
+        version: link:../extension-callout
+      '@pkmer/extension-code':
+        specifier: workspace:*
+        version: link:../extension-code
+      '@pkmer/extension-code-block':
+        specifier: workspace:*
+        version: link:../extension-code-block
+      '@pkmer/extension-core':
+        specifier: workspace:*
+        version: link:../core
+      '@pkmer/extension-heading':
+        specifier: workspace:*
+        version: link:../extension-heading
+      '@pkmer/extension-highlight':
+        specifier: workspace:*
+        version: link:../extension-highlight
+      '@pkmer/extension-horizontal-rule':
+        specifier: workspace:*
+        version: link:../extension-horizontal-rule
+      '@pkmer/extension-html-to-md':
+        specifier: workspace:*
+        version: link:../html-to-md
+      '@pkmer/extension-iframe':
+        specifier: workspace:*
+        version: link:../extension-iframe
+      '@pkmer/extension-image':
+        specifier: workspace:*
+        version: link:../extension-image
+      '@pkmer/extension-italic':
+        specifier: workspace:*
+        version: link:../extension-italic
+      '@pkmer/extension-link':
+        specifier: workspace:*
+        version: link:../extension-link
+      '@pkmer/extension-list':
+        specifier: workspace:*
+        version: link:../extension-list
+      '@pkmer/extension-math':
+        specifier: workspace:*
+        version: link:../extension-math
+      '@pkmer/extension-md-to-html':
+        specifier: workspace:*
+        version: link:../md-to-html
+      '@pkmer/extension-readonly-view':
+        specifier: workspace:*
+        version: link:../readonly-view
+      '@pkmer/extension-strike':
+        specifier: workspace:*
+        version: link:../extension-strike
+      '@pkmer/extension-table':
+        specifier: workspace:*
+        version: link:../extension-table
+      '@pkmer/extension-tag':
+        specifier: workspace:*
+        version: link:../extension-tag
+      '@pkmer/extension-task':
+        specifier: workspace:*
+        version: link:../extension-task
+      '@pkmer/extension-toolbar':
+        specifier: workspace:*
+        version: link:../extension-toolbar
+      '@pkmer/extension-ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@pkmer/extension-underline':
+        specifier: workspace:*
+        version: link:../extension-underline
       react:
         specifier: ^19.0.0
         version: 19.3.1

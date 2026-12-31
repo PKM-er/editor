@@ -1,4 +1,3 @@
-@import "./tailwind.css";
 /*
  * 编辑器核心样式入口，按层叠顺序引入四个部分：
  * preflight（base 层）→ 主题 token 接线 → Tailwind 工具类 → 手写规则（不进层级，优先级最高）。

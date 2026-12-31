@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-md-to-html",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器：Markdown 转 HTML（unified 管线：GFM、==高亮==、图片尺寸、公式、Callout、#tag）",
     "type": "module",
     "sideEffects": false,
@@ -14,7 +14,8 @@
         }
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {
         "@r4ai/remark-callout": "0.6.2",
@@ -41,5 +42,14 @@
         "mdast-util-from-markdown": "^2.0.2",
         "mdast-util-to-markdown": "^2.1.2",
         "micromark-util-types": "^2.0.1"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/md-to-html"
     }
 }

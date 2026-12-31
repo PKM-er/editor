@@ -1,29 +1,42 @@
-// 在某个包目录下运行：打包 ESM + d.ts；存在 src/styles.css 时再编译样式到 dist/styles.css。
+// Build the public ESM and declaration entries declared by the current package.
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "tsup";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const { exports } = JSON.parse(readFileSync("package.json", "utf8"));
+const entry = {};
+for (const { import: output } of Object.values(exports).filter((value) => typeof value === "object")) {
+    const name = output.slice("./dist/".length, -".js".length);
+    const input = [`src/${name}.ts`, `src/${name}.tsx`].find(existsSync);
+    if (!input) throw new Error(`Missing source for ${output}`);
+    entry[name] = input;
+}
 
 await build({
-    entry: ["src/index.{ts,tsx}"],
+    entry,
     format: ["esm"],
     dts: true,
     sourcemap: true,
     clean: true,
     tsconfig: resolve(root, "tsconfig.package.json"),
-    external: ["*.css"],
 });
 
-if (existsSync("src/styles.css")) {
-    const require = createRequire(import.meta.url);
-    const tailwindCli = require.resolve("tailwindcss/lib/cli.js");
-    execFileSync(
-        process.execPath,
-        [tailwindCli, "-c", "tailwind.config.ts", "-i", "src/styles.css", "-o", "dist/styles.css", "--minify"],
-        { stdio: "inherit" },
-    );
+for (const output of Object.values(exports).filter((value) => typeof value === "string" && value.endsWith(".css"))) {
+    const input = output.replace("./dist/", "src/");
+    if (output === "./dist/styles.css" && existsSync("tailwind.config.ts")) {
+        const require = createRequire(import.meta.url);
+        const tailwindCli = require.resolve("tailwindcss/lib/cli.js");
+        execFileSync(
+            process.execPath,
+            [tailwindCli, "-c", "tailwind.config.ts", "-i", input, "-o", output, "--minify"],
+            { stdio: "inherit" },
+        );
+    } else {
+        // The facade's stylesheet imports precompiled dependency styles; no consumer Tailwind is needed.
+        copyFileSync(input, output);
+    }
 }

@@ -1,0 +1,22 @@
+/* Core first, then the default extensions and their UI. */
+@import "@pkmer/extension-core/styles.css";
+@import "@pkmer/extension-ui/styles.css";
+@import "@pkmer/extension-heading/styles.css";
+@import "@pkmer/extension-italic/styles.css";
+@import "@pkmer/extension-underline/styles.css";
+@import "@pkmer/extension-strike/styles.css";
+@import "@pkmer/extension-code/styles.css";
+@import "@pkmer/extension-code-block/styles.css";
+@import "@pkmer/extension-list/styles.css";
+@import "@pkmer/extension-task/styles.css";
+@import "@pkmer/extension-blockquote/styles.css";
+@import "@pkmer/extension-horizontal-rule/styles.css";
+@import "@pkmer/extension-link/styles.css";
+@import "@pkmer/extension-tag/styles.css";
+@import "@pkmer/extension-table/styles.css";
+@import "@pkmer/extension-callout/styles.css";
+@import "@pkmer/extension-math/styles.css";
+@import "@pkmer/extension-image/styles.css";
+@import "@pkmer/extension-iframe/styles.css";
+@import "@pkmer/extension-toolbar/styles.css";
+@import "@pkmer/extension-readonly-view/styles.css";

@@ -3,7 +3,7 @@ import { Compartment, EditorState, Extension } from "@codemirror/state";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { EditorView, keymap, placeholder as cmPlaceholder } from "@codemirror/view";
 import { cn } from "../lib/cn";
-import { ToastType, type pkmerEditorProps, type pkmerEditorRef } from "../types";
+import { ToastType, type PkmerEditorProps, type PkmerEditorRef } from "../types";
 import { countMarkdownWords, extractMarkdownMetadata } from "../utils/markdown-metadata";
 import { getEditorHost } from "../host/editor-host";
 import { pkmerCmTheme, pkmerSyntaxHighlighting } from "./markdown-syntax";
@@ -50,7 +50,7 @@ function sameExtensions(a: readonly Extension[] | undefined, b: readonly Extensi
  * - 具体支持哪些 Markdown 语法、有哪些工具栏按钮，完全由 `extensions` 里安装的功能决定。
  */
 export const CmMarkdownEditor = React.memo(
-    React.forwardRef<pkmerEditorRef, pkmerEditorProps>(function CmMarkdownEditor(props, ref) {
+    React.forwardRef<PkmerEditorRef, PkmerEditorProps>(function CmMarkdownEditor(props, ref) {
         const containerRef = useRef<HTMLDivElement>(null);
         const hostRef = useRef<HTMLDivElement>(null);
         const viewRef = useRef<EditorView | null>(null);
@@ -248,7 +248,7 @@ export const CmMarkdownEditor = React.memo(
             });
         }, [props.value, markdown]);
 
-        // 同步所有对外 pkmerEditorRef 方法
+        // 同步所有对外 PkmerEditorRef 方法
         // 插入命令只追加到选区末尾，只有明确的替换命令才能删除原文。
         const writeMarkdown = (markdownText: string, replace: boolean, cursorOffset = markdownText.length) => {
             const view = viewRef.current;
@@ -266,7 +266,7 @@ export const CmMarkdownEditor = React.memo(
 
         useImperativeHandle(
             ref,
-            (): pkmerEditorRef => ({
+            (): PkmerEditorRef => ({
                 getId: () => props.id || "pkmer-cm-editor",
                 isFocused: false,
                 focus: () => {
@@ -280,7 +280,7 @@ export const CmMarkdownEditor = React.memo(
                     viewRef.current = null;
                 },
                 getMarkdown: readMarkdown,
-                // pkmerEditorRef.getJSON() 沿用历史签名里的 JSON 类型，这里保持与旧实现相同的收口方式。
+                // PkmerEditorRef.getJSON() 沿用历史签名里的 JSON 类型，这里保持与旧实现相同的收口方式。
                 getJSON: () => getEditorHost().fromMarkdown(readMarkdown()) as unknown as JSON,
                 getWordCount: () => countMarkdownWords(viewRef.current?.state.doc.toString() ?? ""),
                 getMetadata: () => extractMarkdownMetadata(viewRef.current?.state.doc.toString() ?? "") as any,
@@ -531,7 +531,7 @@ export const CmMarkdownEditor = React.memo(
 function buildEditingExtrasExtensions(
     readOnly: boolean,
     placeholderText: string,
-    getCustomShortcuts: () => pkmerEditorProps["customShortcuts"],
+    getCustomShortcuts: () => PkmerEditorProps["customShortcuts"],
 ): Extension {
     if (readOnly) return [];
 

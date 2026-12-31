@@ -1,4 +1,3 @@
-import "./styles.css";
 import { CmMarkdownEditor } from "./cm/cm-editor";
 
 export { CmMarkdownEditor };

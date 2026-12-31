@@ -1,12 +1,12 @@
 import { EditorView } from "@codemirror/view";
 import { afterEach, expect, it, vi } from "vitest";
-import { configureEditorHost } from "../../host/editor-host";
+import { configureEditorHost } from "@pkmer/extension-core";
 import {
     ImageLiveWidget,
     isAudioMarkdownMedia,
     isVideoMarkdownMedia,
     parseMarkdownImageSyntax,
-} from "../widgets/image-widget";
+} from "../image-widget";
 
 let view: EditorView;
 afterEach(() => view.destroy());

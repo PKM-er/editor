@@ -1,4 +1,3 @@
-import "./styles.css";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { tags as t } from "@lezer/highlight";
 import { Bold } from "lucide-react";

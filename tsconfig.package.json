@@ -1,5 +1,6 @@
 {
     "extends": "./tsconfig.base.json",
+    "include": ["packages/*/src/**/*"],
     "compilerOptions": {
         // 仅供 tsup 生成 d.ts：不带 development 条件，依赖包的类型从它们的 dist 解析。
         "noEmit": false,

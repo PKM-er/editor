@@ -1,4 +1,3 @@
-import "./styles.css";
 import { showToast, ToastType, defineFeature, toolbarItems, type EditorFeature } from "@pkmer/extension-core";
 import { CmVoiceInputButton } from "./voice-input";
 

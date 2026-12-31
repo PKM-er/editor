@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView, WidgetType, keymap } from "@codemirror/view";
 import { ChevronDown, IndentDecrease, IndentIncrease, List, ListOrdered } from "lucide-react";
 import {

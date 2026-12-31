@@ -1,8 +1,8 @@
 // 从 thino-web 的 cm6-markdown-editor.test.tsx 迁入：块内编辑器（表格 / Callout / 图片）的模型解析与序列化。
 import { describe, expect, it } from "vitest";
-import { parseMarkdownTable, serializeMarkdownTable } from "../widgets/table-widget";
-import { parseMarkdownCallout, serializeMarkdownCallout } from "../widgets/callout-widget";
-import { parseMarkdownImageSyntax, serializeMarkdownImage } from "../widgets/image-widget";
+import { parseMarkdownTable, serializeMarkdownTable } from "@pkmer/extension-table";
+import { parseMarkdownCallout, serializeMarkdownCallout } from "@pkmer/extension-callout";
+import { parseMarkdownImageSyntax, serializeMarkdownImage } from "@pkmer/extension-image";
 
 describe("Table / Callout / Image block models", () => {
     it("round-trips Table, Callout, and Image block editor models cleanly", () => {

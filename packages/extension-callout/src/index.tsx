@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView } from "@codemirror/view";
 import { Quote } from "lucide-react";
 import {

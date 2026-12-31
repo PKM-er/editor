@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { lazy, Suspense, useSyncExternalStore } from "react";
 import { EditorView } from "@codemirror/view";
 import dayjs from "dayjs";

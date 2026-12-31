@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-ai-actions",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器：选区 AI 操作（润色 / 扩展 / 总结 / 续写 / 翻译），由宿主提供执行回调",
     "type": "module",
     "sideEffects": [
@@ -17,7 +17,8 @@
         "./styles.css": "./dist/styles.css"
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {
         "lucide-react": "^0.468.0"
@@ -35,5 +36,14 @@
         "lucide-react": "^0.468.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/extension-ai-actions"
     }
 }

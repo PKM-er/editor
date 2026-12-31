@@ -4,7 +4,7 @@
  * 编辑器只消费这些 CSS 变量（--background、--border、--popover 等），不负责定义它们；
  * 真实宿主由各自的全局样式提供同名变量。这里模拟一个宿主：设计令牌 + preflight + 工具类。
  */
-@import "./tokens.css";
+@import "@pkmer/editor/theme.css";
 
 @tailwind base;
 @tailwind components;

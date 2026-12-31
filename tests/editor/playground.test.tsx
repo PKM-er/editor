@@ -37,7 +37,7 @@ afterEach(() => {
 describe("Markdown playground", () => {
     it("keeps both editors in sync without remounting or changing Markdown whitespace", () => {
         const { source, editor, editorElement } = renderPlayground();
-        expect(source.value).toContain("# Pkmer Markdown");
+        expect(source.value).toContain("# Pkmer Editor");
         expect(editor.state.doc.toString()).toBe(source.value);
 
         const sourceEdit = "# Heading\n\n**bold**  \n\n\nLast line\n";

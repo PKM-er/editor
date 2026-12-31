@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import { LanguageDescription, LanguageSupport, StreamLanguage } from "@codemirror/language";
 import { SquareCode } from "lucide-react";

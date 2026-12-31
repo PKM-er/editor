@@ -1,7 +1,7 @@
 /**
  * Thino 编辑器共享的 Tailwind 预设。
  *
- * 颜色只引用 CSS 变量，token 名称需与宿主主题保持一致；示例取值见 playground/tokens.css。
+ * 颜色只引用 CSS 变量，token 名称需与宿主主题保持一致；示例取值见 packages/editor/src/theme.css。
  * 各包用 `presets: [preset]` 引入，并提供各自的 content。
  */
 

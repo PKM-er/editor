@@ -1,24 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { EditorState } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
-import { createMarkdownLanguageExtension, pkmerCmTheme, pkmerSyntaxHighlighting } from "../markdown-syntax";
-import { createLivePreviewExtension } from "../live-preview";
-import { closeEditorContextMenu, registerEditorContextMenu, showEditorContextMenu } from "../context-menu-registry";
+import { closeEditorContextMenu, registerEditorContextMenu, showEditorContextMenu } from "@pkmer/extension-core";
+import { callout } from "@pkmer/extension-callout";
+import { table } from "@pkmer/extension-table";
+import { mountFeatureView } from "../setup/test-features";
 
-function mountTableView(doc: string): { view: EditorView; host: HTMLElement } {
-    const host = document.createElement("div");
-    document.body.appendChild(host);
-    const state = EditorState.create({
-        doc,
-        extensions: [
-            createMarkdownLanguageExtension(),
-            pkmerSyntaxHighlighting,
-            pkmerCmTheme,
-            createLivePreviewExtension(),
-        ],
-    });
-    const view = new EditorView({ state, parent: host });
-    return { view, host };
+function mountTableView(doc: string) {
+    return mountFeatureView(doc, [table(), callout()]);
 }
 
 describe("Extensible Editor Context Menu Registry & Native Table Controls", () => {

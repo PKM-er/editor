@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./theme.css";
-import "@pkmer/extension-core/styles.css";
+import "@pkmer/editor/styles.css";
 import App from "./App.tsx";
 
 createRoot(document.getElementById("root")!).render(

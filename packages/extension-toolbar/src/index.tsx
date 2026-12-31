@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { useEffect, useRef, useState } from "react";
 import { EditorView } from "@codemirror/view";
 import { Ellipsis, Redo2, Undo2 } from "lucide-react";

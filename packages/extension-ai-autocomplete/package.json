@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-ai-autocomplete",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器：AI 自动补全（幽灵文本），由宿主提供补全请求",
     "type": "module",
     "sideEffects": false,
@@ -14,7 +14,8 @@
         }
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {},
     "peerDependencies": {
@@ -27,5 +28,14 @@
         "@codemirror/state": "^6.7.6",
         "@codemirror/view": "^6.44.3",
         "react-dom": "^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/extension-ai-autocomplete"
     }
 }

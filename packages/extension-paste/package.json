@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-paste",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器：粘贴与拖放（图片上传、富文本 HTML 转 Markdown、URL 转链接）",
     "type": "module",
     "sideEffects": false,
@@ -14,7 +14,8 @@
         }
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {},
     "peerDependencies": {
@@ -29,5 +30,14 @@
         "@codemirror/view": "^6.44.3",
         "@pkmer/extension-html-to-md": "workspace:*",
         "react-dom": "^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/extension-paste"
     }
 }

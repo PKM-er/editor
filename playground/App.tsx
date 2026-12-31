@@ -1,26 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { EditorView } from "@codemirror/view";
-import PkmerEditor, { type PkmerEditorRef } from "@pkmer/extension-core";
-import { blockquote } from "@pkmer/extension-blockquote";
-import { bold } from "@pkmer/extension-bold";
-import { callout } from "@pkmer/extension-callout";
-import { code } from "@pkmer/extension-code";
-import { codeBlock } from "@pkmer/extension-code-block";
-import { heading } from "@pkmer/extension-heading";
-import { highlight } from "@pkmer/extension-highlight";
-import { horizontalRule } from "@pkmer/extension-horizontal-rule";
-import { iframe } from "@pkmer/extension-iframe";
-import { image } from "@pkmer/extension-image";
-import { italic } from "@pkmer/extension-italic";
-import { link } from "@pkmer/extension-link";
-import { list } from "@pkmer/extension-list";
-import { math } from "@pkmer/extension-math";
-import { strike } from "@pkmer/extension-strike";
-import { table } from "@pkmer/extension-table";
-import { tag } from "@pkmer/extension-tag";
-import { task } from "@pkmer/extension-task";
-import { toolbar } from "@pkmer/extension-toolbar";
-import { underline } from "@pkmer/extension-underline";
+import PkmerEditor, { createDefaultExtensions, type PkmerEditorRef } from "@pkmer/editor";
 import { basicSyntax, mixedSyntax } from "./docs";
 
 const SAMPLE_DOC = `# Pkmer Editor 所见即所得
@@ -103,26 +83,7 @@ function App() {
     }, [isDark]);
 
     const [extensions] = useState(() => [
-        heading(),
-        bold(),
-        italic(),
-        underline(),
-        highlight(),
-        strike(),
-        code(),
-        codeBlock(),
-        list(),
-        task(),
-        blockquote(),
-        horizontalRule(),
-        link(),
-        tag(),
-        table(),
-        callout(),
-        math(),
-        image(),
-        iframe(),
-        toolbar(),
+        ...createDefaultExtensions(),
         EditorView.contentAttributes.of({ "aria-labelledby": "playground-editor-title" }),
     ]);
 

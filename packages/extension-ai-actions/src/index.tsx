@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import type { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";

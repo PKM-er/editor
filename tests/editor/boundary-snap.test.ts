@@ -1,23 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { EditorSelection, EditorState, Transaction } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
-import { createMarkdownLanguageExtension, pkmerCmTheme, pkmerSyntaxHighlighting } from "../markdown-syntax";
-import { createLivePreviewExtension } from "../live-preview";
+import { EditorSelection, Transaction } from "@codemirror/state";
+import type { EditorView } from "@codemirror/view";
+import { markdownFeatures, mountFeatureView } from "../setup/test-features";
 
 function mountTestView(doc: string): { view: EditorView; host: HTMLElement } {
-    const host = document.createElement("div");
-    document.body.appendChild(host);
-    const state = EditorState.create({
-        doc,
-        extensions: [
-            createMarkdownLanguageExtension(),
-            pkmerSyntaxHighlighting,
-            pkmerCmTheme,
-            createLivePreviewExtension(),
-        ],
-    });
-    const view = new EditorView({ state, parent: host });
-    return { view, host };
+    return mountFeatureView(doc, markdownFeatures());
 }
 
 describe("WYSIWYG Inline Boundary Cursor Snapping", () => {

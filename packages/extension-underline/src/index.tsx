@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Underline } from "lucide-react";
 import { defineInlineMark, type EditorFeature } from "@pkmer/extension-core";
 

@@ -1,20 +1,22 @@
-// 仓库内开发（playground dev、vitest）直接消费各包源码，不需要先构建；发布产物走各包 exports 的 dist。
+// Playground/Vitest resolve the same public entries to source during workspace development.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-/** @returns {{ find: string; replacement: string }[]} 顺序很重要：styles.css 的别名要排在包入口之前 */
+/** @returns {{ find: string; replacement: string }[]} */
 export function packageAliases() {
     if (!existsSync("packages")) return [];
-    const entries = readdirSync("packages").flatMap((dir) => {
+    return readdirSync("packages").flatMap((dir) => {
         const pkgPath = resolve("packages", dir, "package.json");
         if (!existsSync(pkgPath)) return [];
-        const name = JSON.parse(readFileSync(pkgPath, "utf8")).name;
-        const entry = ["src/index.ts", "src/index.tsx"].map((file) => resolve("packages", dir, file)).find((file) => existsSync(file));
-        const style = resolve("packages", dir, "src/styles.css");
-        return [
-            { find: `${name}/styles.css`, replacement: style, when: existsSync(style) },
-            { find: name, replacement: entry, when: existsSync(entry) },
-        ];
+        const { name, exports } = JSON.parse(readFileSync(pkgPath, "utf8"));
+        // Subpaths must precede the package root, which also matches name/*.
+        return Object.keys(exports).sort((a, b) => b.length - a.length).flatMap((subpath) => {
+            const output = typeof exports[subpath] === "string" ? exports[subpath] : exports[subpath].import;
+            if (!output?.startsWith("./dist/")) return [];
+            const source = output.replace("./dist/", "src/");
+            const candidates = source.endsWith(".js") ? [source.replace(/\.js$/, ".ts"), source.replace(/\.js$/, ".tsx")] : [source];
+            const replacement = candidates.map((file) => resolve("packages", dir, file)).find(existsSync);
+            return replacement ? [{ find: subpath === "." ? name : `${name}/${subpath.slice(2)}`, replacement }] : [];
+        });
     });
-    return entries.filter((entry) => entry.when).map(({ find, replacement }) => ({ find, replacement }));
 }

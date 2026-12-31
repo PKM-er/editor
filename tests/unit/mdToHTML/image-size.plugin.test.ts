@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
+import { extractMarkdownMetadata } from "@pkmer/extension-core";
 import {
-    extractMarkdownMetadata,
     isAudioMarkdownMedia,
     isVideoMarkdownMedia,
     parseMarkdownImageSyntax,
-} from "@pkmer/extension-core";
+} from "@pkmer/extension-image";
 import { mdToHTMLWithTag } from "@pkmer/extension-md-to-html";
 
 describe("remark image-size 插件与音视频媒体识别", () => {

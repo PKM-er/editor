@@ -1,0 +1,97 @@
+{
+    "name": "@pkmer/editor",
+    "version": "0.1.0",
+    "description": "基于 CodeMirror 6 的所见即所得 Markdown 编辑器",
+    "type": "module",
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./host": {
+            "types": "./dist/host.d.ts",
+            "import": "./dist/host.js"
+        },
+        "./types": {
+            "types": "./dist/types.d.ts",
+            "import": "./dist/types.js"
+        },
+        "./constants/tag": {
+            "types": "./dist/constants/tag.d.ts",
+            "import": "./dist/constants/tag.js"
+        },
+        "./markdown-metadata": {
+            "types": "./dist/markdown-metadata.d.ts",
+            "import": "./dist/markdown-metadata.js"
+        },
+        "./md-to-html": {
+            "types": "./dist/md-to-html.d.ts",
+            "import": "./dist/md-to-html.js"
+        },
+        "./html-to-md": {
+            "types": "./dist/html-to-md.d.ts",
+            "import": "./dist/html-to-md.js"
+        },
+        "./ai-autocomplete": {
+            "types": "./dist/ai-autocomplete.d.ts",
+            "import": "./dist/ai-autocomplete.js"
+        },
+        "./readonly": {
+            "types": "./dist/readonly.d.ts",
+            "import": "./dist/readonly.js"
+        },
+        "./styles.css": "./dist/styles.css",
+        "./theme.css": "./dist/theme.css"
+    },
+    "scripts": {
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
+    },
+    "dependencies": {
+        "@pkmer/extension-ai-autocomplete": "workspace:*",
+        "@pkmer/extension-blockquote": "workspace:*",
+        "@pkmer/extension-bold": "workspace:*",
+        "@pkmer/extension-callout": "workspace:*",
+        "@pkmer/extension-code": "workspace:*",
+        "@pkmer/extension-code-block": "workspace:*",
+        "@pkmer/extension-core": "workspace:*",
+        "@pkmer/extension-heading": "workspace:*",
+        "@pkmer/extension-highlight": "workspace:*",
+        "@pkmer/extension-horizontal-rule": "workspace:*",
+        "@pkmer/extension-html-to-md": "workspace:*",
+        "@pkmer/extension-iframe": "workspace:*",
+        "@pkmer/extension-image": "workspace:*",
+        "@pkmer/extension-italic": "workspace:*",
+        "@pkmer/extension-link": "workspace:*",
+        "@pkmer/extension-list": "workspace:*",
+        "@pkmer/extension-math": "workspace:*",
+        "@pkmer/extension-md-to-html": "workspace:*",
+        "@pkmer/extension-readonly-view": "workspace:*",
+        "@pkmer/extension-strike": "workspace:*",
+        "@pkmer/extension-table": "workspace:*",
+        "@pkmer/extension-tag": "workspace:*",
+        "@pkmer/extension-task": "workspace:*",
+        "@pkmer/extension-toolbar": "workspace:*",
+        "@pkmer/extension-ui": "workspace:*",
+        "@pkmer/extension-underline": "workspace:*"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/editor"
+    }
+}

@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { useEffect, useState } from "react";
 import { Decoration, EditorView } from "@codemirror/view";
 import { Image as ImageIcon, Upload } from "lucide-react";

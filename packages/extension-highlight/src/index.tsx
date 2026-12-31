@@ -1,4 +1,3 @@
-import "./styles.css";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import type { MarkdownConfig } from "@lezer/markdown";
 import { Tag, tags as t } from "@lezer/highlight";

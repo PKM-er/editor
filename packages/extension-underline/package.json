@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-underline",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器：下划线（<u>文本</u>）",
     "type": "module",
     "sideEffects": [
@@ -17,7 +17,8 @@
         "./styles.css": "./dist/styles.css"
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {
         "lucide-react": "^0.468.0"
@@ -30,5 +31,14 @@
         "@pkmer/extension-tailwind": "workspace:*",
         "lucide-react": "^0.468.0",
         "react-dom": "^19.0.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/extension-underline"
     }
 }

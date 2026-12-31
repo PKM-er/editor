@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView, WidgetType } from "@codemirror/view";
 import { Minus, SquareSplitVertical } from "lucide-react";
 import {

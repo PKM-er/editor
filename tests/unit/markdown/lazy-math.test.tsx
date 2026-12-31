@@ -2,11 +2,12 @@ import React from "react";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MarkdownReadonlyView } from "@pkmer/extension-readonly-view";
-import { paintFormula, type PkmerEditorRef } from "@pkmer/extension-core";
+import type { PkmerEditorRef } from "@pkmer/extension-core";
+import { paintFormula } from "@pkmer/extension-math";
 
 // KaTeX 渲染模块按需加载，这里直接盯住它的源文件，断言它只在真正需要时才被请求。
 const loaded = vi.hoisted(() => vi.fn());
-vi.mock("../../../packages/core/src/cm/katex-renderer", async (original) => {
+vi.mock("../../../packages/extension-math/src/katex-renderer", async (original) => {
     loaded();
     return original();
 });
@@ -15,7 +16,7 @@ afterEach(cleanup);
 
 describe("按需加载 KaTeX", () => {
     it("纯文本、反引号内的公式及空输入不请求渲染模块", async () => {
-        render(<MarkdownReadonlyView defaultValue="日常笔记 `$x$`" readonly />);
+        render(<MarkdownReadonlyView defaultValue="日常笔记 `$x$`" />);
         const empty = document.createElement("span");
         paintFormula(empty, "  ", false);
         await vi.dynamicImportSettled();
@@ -40,7 +41,7 @@ describe("按需加载 KaTeX", () => {
     });
 
     it("只读行内和块级公式在重渲染时保留排版和 Markdown 原文", async () => {
-        const props = { defaultValue: "行内 $a<b$\n\n$$\nc^2\n$$", readonly: true };
+        const props = { defaultValue: "行内 $a<b$\n\n$$\nc^2\n$$" };
         const ref = React.createRef<PkmerEditorRef>();
         const { container, rerender } = render(<MarkdownReadonlyView {...props} ref={ref} />);
         await waitFor(() => expect(container.querySelectorAll(".katex")).toHaveLength(2));
@@ -63,18 +64,18 @@ describe("按需加载 KaTeX", () => {
 
     it("离线模块请求失败保留源码，后续可再次加载", async () => {
         vi.resetModules();
-        vi.doMock("../../../packages/core/src/cm/katex-renderer", () => {
+        vi.doMock("../../../packages/extension-math/src/katex-renderer", () => {
             throw new Error("offline");
         });
         const box = document.createElement("span");
-        const { paintFormula: paint } = await import("../../../packages/core/src/cm/lazy-math");
+        const { paintFormula: paint } = await import("../../../packages/extension-math/src/lazy-math");
         try {
             paint(box, "<img src=x>", false);
             await vi.dynamicImportSettled();
             expect(box.textContent).toBe("<img src=x>");
             expect(box.querySelector("img")).toBeNull();
         } finally {
-            vi.doUnmock("../../../packages/core/src/cm/katex-renderer");
+            vi.doUnmock("../../../packages/extension-math/src/katex-renderer");
         }
         paint(box, "x", false);
         await vi.dynamicImportSettled();

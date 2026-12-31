@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { useState } from "react";
 import { EditorState, StateField } from "@codemirror/state";
 import { Decoration, EditorView, showTooltip, tooltips, type Tooltip } from "@codemirror/view";

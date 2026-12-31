@@ -10,7 +10,7 @@ afterEach(cleanup);
 it("模板和追加内容保留反向选区，只有显式替换命令可以改写选区", () => {
     const ref = createRef<PkmerEditorRef>();
     const { container } = render(
-        <CmMarkdownEditor ref={ref} defaultValue="甲原文乙" readonly={false} showToolbar={false} />,
+        <CmMarkdownEditor ref={ref} defaultValue="甲原文乙" readonly={false} />,
     );
     const view = EditorView.findFromDOM(container.querySelector(".cm-editor")!)!;
     const select = () => view.dispatch({ selection: { anchor: 3, head: 1 } });

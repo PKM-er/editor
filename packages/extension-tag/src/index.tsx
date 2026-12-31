@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView } from "@codemirror/view";
 import {
     TAG_PATTERN,

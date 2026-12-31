@@ -1,6 +1,6 @@
 {
     "name": "@pkmer/extension-core",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Pkmer 编辑器核心：React 外壳、Markdown 语言装配、所见即所得编排层与扩展注册点",
     "type": "module",
     "sideEffects": [
@@ -17,7 +17,8 @@
         "./styles.css": "./dist/styles.css"
     },
     "scripts": {
-        "build": "node ../../scripts/build-package.mjs"
+        "build": "node ../../scripts/build-package.mjs",
+        "prepack": "node ../../scripts/check-package.mjs"
     },
     "dependencies": {
         "clsx": "^2.1.1",
@@ -51,5 +52,14 @@
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "tailwind-merge": "^2.6.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/PKM-er/editor.git",
+        "directory": "packages/core"
     }
 }

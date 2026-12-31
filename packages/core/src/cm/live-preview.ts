@@ -12,6 +12,7 @@ import {
     type InlineNodeBounds,
     type InlineNodeHandler,
 } from "./feature/live-preview-facets";
+import { inheritedExtensions } from "./feature/feature";
 import { createInlinePairGuardKeymap } from "./inline-pair-guard";
 
 export interface LivePreviewCallbacks {
@@ -78,7 +79,12 @@ function createBlockWidgetsField(depth: number, readOnly: boolean) {
             return buildBlockDecorations(state, depth, readOnly);
         },
         update(decorations, tr) {
-            if (tr.docChanged || (!readOnly && tr.selection)) {
+            if (
+                tr.docChanged ||
+                (!readOnly && tr.selection) ||
+                tr.startState.facet(blockMatchers) !== tr.state.facet(blockMatchers) ||
+                tr.startState.facet(inheritedExtensions) !== tr.state.facet(inheritedExtensions)
+            ) {
                 return buildBlockDecorations(tr.state, depth, readOnly);
             }
             return decorations;
@@ -209,7 +215,13 @@ function createInlineLivePlugin(readOnly: boolean) {
                 this.atomicRanges = built.atomicRanges;
             }
             update(update: ViewUpdate) {
-                if (update.docChanged || update.selectionSet || update.viewportChanged) {
+                if (
+                    update.docChanged ||
+                    update.selectionSet ||
+                    update.viewportChanged ||
+                    update.startState.facet(inlineNodeHandlers) !== update.state.facet(inlineNodeHandlers) ||
+                    update.startState.facet(lineScanHandlers) !== update.state.facet(lineScanHandlers)
+                ) {
                     const built = buildInlineDecorations(update.view, readOnly);
                     this.decorations = built.decorations;
                     this.atomicRanges = built.atomicRanges;

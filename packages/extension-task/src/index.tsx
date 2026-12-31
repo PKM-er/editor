@@ -1,4 +1,3 @@
-import "./styles.css";
 import { Decoration, EditorView, ViewPlugin, WidgetType, keymap } from "@codemirror/view";
 import { ListChecks } from "lucide-react";
 import {
@@ -34,7 +33,12 @@ class TaskCheckboxWidget extends WidgetType {
     }
 
     eq(other: TaskCheckboxWidget): boolean {
-        return other.checked === this.checked && other.markFrom === this.markFrom && other.markTo === this.markTo;
+        return (
+            other.checked === this.checked &&
+            other.markFrom === this.markFrom &&
+            other.markTo === this.markTo &&
+            other.notify === this.notify
+        );
     }
 
     toDOM(view: EditorView): HTMLElement {

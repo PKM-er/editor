@@ -1,4 +1,3 @@
-import "./styles.css";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { EditorView } from "@codemirror/view";

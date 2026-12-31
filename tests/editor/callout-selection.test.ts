@@ -2,15 +2,12 @@ import { history, redo, undo } from "@codemirror/commands";
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-    insertCalloutSnippet,
-    insertCodeBlockSnippet,
-    insertHorizontalRuleSnippet,
-    insertImageMarkdown,
-    insertMathBlockSnippet,
-    insertTableSnippet,
-} from "../formatting-commands";
-import { parseMarkdownCallout } from "../widgets/callout-widget";
+import { insertCallout, parseMarkdownCallout } from "@pkmer/extension-callout";
+import { insertCodeBlock } from "@pkmer/extension-code-block";
+import { insertHorizontalRule } from "@pkmer/extension-horizontal-rule";
+import { insertImageMarkdown } from "@pkmer/extension-image";
+import { insertMathBlock } from "@pkmer/extension-math";
+import { insertTable } from "@pkmer/extension-table";
 
 describe("工具栏命令保留选区内容", () => {
     let view: EditorView;
@@ -28,7 +25,7 @@ describe("工具栏命令保留选区内容", () => {
         const body = "**重点** 和 [参考](https://example.com)";
         const doc = "前文" + body + "后文";
         mount(doc, 2, 2 + body.length);
-        insertCalloutSnippet(view, { type: "success", title: "Success" });
+        insertCallout(view, { type: "success", title: "Success" });
         const result = "前文\n\n> [!success] Success\n> " + body + "\n后文";
         expect(view.state.doc.toString()).toBe(result);
         expect(view.state.selection.main.empty).toBe(true);
@@ -41,7 +38,7 @@ describe("工具栏命令保留选区内容", () => {
     it("反向跨段选择保留空行、缩进、列表和嵌套引用", () => {
         const body = "第一段\n\n- 第二段\n  - 子项\n> 引用";
         mount(body, body.length, 0);
-        insertCalloutSnippet(view, { type: "tip", foldState: "+", title: "提示" });
+        insertCallout(view, { type: "tip", foldState: "+", title: "提示" });
         const raw = view.state.doc.toString().slice(0, -1);
         expect(parseMarkdownCallout(raw)).toMatchObject({ type: "tip", fold: "+", title: "提示", body });
         expect(raw.split("\n").every((line) => line.startsWith(">"))).toBe(true);
@@ -50,21 +47,21 @@ describe("工具栏命令保留选区内容", () => {
 
     it("空选区保留可输入的空白正文", () => {
         mount("", 0);
-        insertCalloutSnippet(view);
+        insertCallout(view);
         expect(view.state.doc.toString()).toBe("> [!note]\n> \n");
     });
 
     it("撤销转换不会一并撤销刚输入的正文", () => {
         mount("", 0);
         view.dispatch({ changes: { from: 0, insert: "原文" }, selection: { anchor: 0, head: 2 } });
-        insertCalloutSnippet(view);
+        insertCallout(view);
         undo(view);
         expect(view.state.doc.toString()).toBe("原文");
     });
 
     it.each([
-        { name: "代码块", run: insertCodeBlockSnippet, expected: "```javascript\nx\ny\n```\n" },
-        { name: "数学块", run: insertMathBlockSnippet, expected: "$$\nx\ny\n$$\n" },
+        { name: "代码块", run: insertCodeBlock, expected: "```javascript\nx\ny\n```\n" },
+        { name: "数学块", run: insertMathBlock, expected: "$$\nx\ny\n$$\n" },
     ])("$name 转换整个多行选区", ({ run, expected }) => {
         mount("x\ny", 0, 3);
         run(view);
@@ -74,10 +71,10 @@ describe("工具栏命令保留选区内容", () => {
     });
 
     it.each([
-        { name: "分隔线", run: insertHorizontalRuleSnippet, snippet: "---" },
+        { name: "分隔线", run: insertHorizontalRule, snippet: "---" },
         {
             name: "表格",
-            run: (v: EditorView) => insertTableSnippet(v, { row: 2, col: 1 }),
+            run: (v: EditorView) => insertTable(v, { row: 2, col: 1 }),
             snippet: "| Column 1 |\n| :--- |\n|     |",
         },
     ])("$name 追加在选区末行之后，保留整段文字", ({ run, snippet }) => {
