@@ -4,6 +4,7 @@ import {
     continueLineOnEnter,
     defineFeature,
     formatStateContributors,
+    hangingIndentLine,
     lineScanHandlers,
     shiftBlockLevel,
     slashCommands,
@@ -103,7 +104,7 @@ function createToggleNotifier(onToggle: (() => void) | undefined, delay: number 
 
 /**
  * 待办复选框 `- [ ] ` / `- [x] `：全程所见即所得，不因光标靠近行首跳回源码；
- * 已完成项的正文加删除线。引用行里的待办不处理。
+ * 已完成项的正文加删除线；折行后与正文悬挂对齐。引用行里的待办不处理。
  */
 function renderTask({ line, text, isQuoteLine, entries, notify }: LineScanContext & { notify: () => void }): void {
     if (isQuoteLine) return;
@@ -121,6 +122,7 @@ function renderTask({ line, text, isQuoteLine, entries, notify }: LineScanContex
         to: replaceTo,
         deco: Decoration.replace({ widget: new TaskCheckboxWidget(checked, markFrom, markTo, notify) }),
     });
+    entries.push({ from: line.from, to: line.from, deco: hangingIndentLine(replaceTo - line.from) });
     if (checked && replaceTo < line.to) {
         entries.push({ from: replaceTo, to: line.to, deco: Decoration.mark({ class: "cm-md-task-done" }) });
     }

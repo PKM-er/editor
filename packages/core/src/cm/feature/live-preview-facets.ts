@@ -65,6 +65,16 @@ export const lineScanHandlers = Facet.define<readonly LineScanHandler[], readonl
     combine: (handlers) => handlers.flat(),
 });
 
+/**
+ * 悬挂缩进的行标记：`offset` 是正文起点距行首的字符数（如列表标记 `1. ` 之后）。
+ * 折行后的各行会与这个起点对齐，而不是顶到标记下方；实际像素距离由 Live Preview 编排层在测量阶段量出。
+ */
+export const HANGING_INDENT_ATTR = "data-cm-md-hanging";
+
+export function hangingIndentLine(offset: number): Decoration {
+    return Decoration.line({ attributes: { [HANGING_INDENT_ATTR]: String(offset) } });
+}
+
 /* -------------------------------------------------------------------------- */
 /* 跨行块级元素（整体替换为一个 widget）                                       */
 /* -------------------------------------------------------------------------- */

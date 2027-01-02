@@ -5,6 +5,7 @@ import {
     continueLineOnEnter,
     defineFeature,
     formatStateContributors,
+    hangingIndentLine,
     indentSelectedLines,
     lineScanHandlers,
     shiftBlockLevel,
@@ -32,7 +33,7 @@ class BulletDotWidget extends WidgetType {
     }
 }
 
-/** 普通无序列表 `- item`：圆点全程替换为琥珀色圆点 */
+/** 普通无序列表 `- item`：圆点全程替换为琥珀色圆点；折行后与正文悬挂对齐 */
 function renderBullet({ line, text, isQuoteLine, entries }: LineScanContext): void {
     if (isQuoteLine || TASK_LINE.test(text)) return;
     const m = text.match(/^(\s*)([-*+])(\s+)/);
@@ -40,6 +41,15 @@ function renderBullet({ line, text, isQuoteLine, entries }: LineScanContext): vo
     const markFrom = line.from + m[1].length;
     const markTo = markFrom + m[2].length + m[3].length;
     entries.push({ from: markFrom, to: markTo, deco: Decoration.replace({ widget: new BulletDotWidget() }) });
+    entries.push({ from: line.from, to: line.from, deco: hangingIndentLine(markTo - line.from) });
+}
+
+/** 有序列表 `1. item`：序号保留为文本，只做折行后的悬挂对齐 */
+function renderOrdered({ line, text, isQuoteLine, entries }: LineScanContext): void {
+    if (isQuoteLine) return;
+    const m = text.match(/^\s*\d+\.\s+/);
+    if (!m) return;
+    entries.push({ from: line.from, to: line.from, deco: hangingIndentLine(m[0].length) });
 }
 
 /**
@@ -114,7 +124,7 @@ export function toggleList(view: EditorView, kind: "bullet" | "ordered"): void {
 export function list(): EditorFeature {
     return defineFeature("list", {
         extension: [
-            lineScanHandlers.of([renderBullet]),
+            lineScanHandlers.of([renderBullet, renderOrdered]),
             EditorView.theme({
                 ".cm-md-bullet-dot": {
                     display: "inline-block",

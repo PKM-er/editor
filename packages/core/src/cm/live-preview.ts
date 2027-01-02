@@ -3,6 +3,7 @@ import { syntaxTree } from "@codemirror/language";
 import type { SyntaxNode } from "@lezer/common";
 import { Decoration, DecorationSet, EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
 import {
+    HANGING_INDENT_ATTR,
     blockMatchers,
     defaultInnerBounds,
     inlineNodeHandlers,
@@ -302,7 +303,61 @@ function createInlineBoundarySnapExtension(): Extension {
 }
 
 /**
- * 所见即所得 Live Preview 编排层：块级 widget、行内装饰、边界吸附与成对守卫。
+ * 悬挂缩进：带标记的行（列表、任务……）折行后与正文对齐，而不是顶到标记下方。
+ *
+ * 各功能通过 `hangingIndentLine` 标出正文起点；正文到行首的实际距离取决于前导空格、标记 widget
+ * 的宽度和序号位数，纯 CSS 猜不准，所以这里在测量阶段用 `coordsAtPos` 量出来，
+ * 再以 `padding-left` + 负 `text-indent` 实现悬挂。量出的值只在该行首次出现或变化时写回 DOM；
+ * 写回若改变了折行数和行高，CodeMirror 会通过 DOM 观察器自行重新测量。
+ */
+function createHangingIndentExtension(): Extension {
+    return [
+        // text-indent 会被继承，行内的 inline-block（圆点、复选框、行内公式等 widget）要重置掉
+        EditorView.theme({ [`[${HANGING_INDENT_ATTR}] *`]: { textIndent: "0" } }),
+        ViewPlugin.fromClass(
+            class {
+                constructor(view: EditorView) {
+                    this.measure(view, true);
+                }
+                update(update: ViewUpdate) {
+                    if (!update.docChanged && !update.viewportChanged && update.transactions.length === 0) return;
+                    // 文档、可视区或尺寸变化时 DOM 行可能被复用或标记变化，需要重量全部；否则只补新渲染出来的行
+                    this.measure(update.view, update.docChanged || update.viewportChanged || update.geometryChanged);
+                }
+                measure(view: EditorView, all: boolean) {
+                    view.requestMeasure({
+                        read(v) {
+                            const edits: Array<{ line: HTMLElement; indent: number }> = [];
+                            for (const line of v.contentDOM.querySelectorAll<HTMLElement>(`[${HANGING_INDENT_ATTR}]`)) {
+                                if (!all && line.style.paddingLeft) continue;
+                                const from = v.posAtDOM(line);
+                                const offset = Math.min(
+                                    v.state.doc.lineAt(from).to - from,
+                                    Math.max(0, Number(line.getAttribute(HANGING_INDENT_ATTR)) || 0),
+                                );
+                                const start = v.coordsAtPos(from);
+                                const content = v.coordsAtPos(from + offset);
+                                if (!start || !content) continue;
+                                const indent = Math.round(content.left - start.left);
+                                if (line.style.paddingLeft !== `${indent}px`) edits.push({ line, indent });
+                            }
+                            return edits;
+                        },
+                        write(edits) {
+                            for (const { line, indent } of edits) {
+                                line.style.paddingLeft = `${indent}px`;
+                                line.style.textIndent = `-${indent}px`;
+                            }
+                        },
+                    });
+                }
+            },
+        ),
+    ];
+}
+
+/**
+ * 所见即所得 Live Preview 编排层：块级 widget、行内装饰、边界吸附、成对守卫与悬挂缩进。
  * 具体渲染哪些 Markdown 语法由当前状态里安装的功能决定，这里不含任何具体语法。
  * `depth` 是嵌套深度，顶层为 0。
  */
@@ -313,5 +368,6 @@ export function createLivePreviewExtension(callbacks: LivePreviewCallbacks = {},
         createInlineLivePlugin(readOnly),
         createInlineBoundarySnapExtension(),
         createInlinePairGuardKeymap(),
+        createHangingIndentExtension(),
     ];
 }
