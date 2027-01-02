@@ -27,6 +27,24 @@ function sourceLineBreak(text: string) {
     return first > 0 && text[first - 1] === "\r" ? "\r\n" : "\n";
 }
 
+/**
+ * 外部 value 与当前文档的首尾差异区间。只替换差异部分，
+ * 落在差异之外的选区能经 CodeMirror 的位置映射原地保留，而不是整篇重置到开头。
+ */
+function diffChange(from: string, to: string): { from: number; to: number; insert: string } {
+    const limit = Math.min(from.length, to.length);
+    let prefix = 0;
+    while (prefix < limit && from.charCodeAt(prefix) === to.charCodeAt(prefix)) prefix++;
+    let suffix = 0;
+    while (
+        suffix < limit - prefix &&
+        from.charCodeAt(from.length - 1 - suffix) === to.charCodeAt(to.length - 1 - suffix)
+    ) {
+        suffix++;
+    }
+    return { from: prefix, to: from.length - suffix, insert: to.slice(prefix, to.length - suffix) };
+}
+
 function normalizeKeyForCm(rawKey: string): string {
     return rawKey
         .replace(/\bMod-/g, "Mod-")
@@ -234,8 +252,11 @@ export const CmMarkdownEditor = React.memo(
             // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [effectiveReadonly]);
 
-        // 同步外部受控 value（仅在真正与当前文档不同时替换，绝不无故破坏光标或双触发 onChange）
-        useEffect(() => {
+        // 同步外部受控 value（仅在真正与当前文档不同时替换，绝不无故破坏光标或双触发 onChange）。
+        // 必须用 layout effect：它随提交同步执行，快照与文档之间插不进别的事务。
+        // 若推迟到 useEffect，定时器里的文档变更（表格 / Callout / 公式块的防抖回写）会走默认优先级渲染，
+        // effect 要等下一个调度任务才执行；期间再来一笔按键事务，这里就会拿旧快照覆盖新文档，光标被重置且按键丢失。
+        useLayoutEffect(() => {
             if (props.value === undefined) return;
             const view = viewRef.current;
             if (!view) return;
@@ -243,9 +264,7 @@ export const CmMarkdownEditor = React.memo(
             lineBreak.current = sourceLineBreak(nextMd);
             const curMd = readMarkdown();
             if (nextMd === curMd) return;
-            view.dispatch({
-                changes: { from: 0, to: view.state.doc.length, insert: nextMd },
-            });
+            view.dispatch({ changes: diffChange(curMd, nextMd) });
         }, [props.value, markdown]);
 
         // 同步所有对外 PkmerEditorRef 方法
