@@ -193,6 +193,85 @@ describe("Tab / Shift-Tab on lists", () => {
     });
 });
 
+describe("Enter right after a list / quote marker", () => {
+    it.each([
+        ["- |linetwo", "- \n- |linetwo"],
+        ["- lineone\n    - |linetwo", "- lineone\n    - \n    - |linetwo"],
+        ["* |linetwo", "* \n* |linetwo"],
+        ["1. |linetwo", "1. \n2. |linetwo"],
+        ["- [ ] |linetwo", "- [ ] \n- [ ] |linetwo"],
+        ["- [x] |linetwo", "- [x] \n- [ ] |linetwo"],
+        ["> |quote", "> \n> |quote"],
+        ["> - |item", "> - \n> - |item"],
+    ])("keeps the space after the marker in %j", (before, after) => {
+        const view = mountAtCursor(before);
+        pressEnter(view);
+        expectCursor(view, after);
+    });
+
+    it("still renders the emptied line as a list item", () => {
+        const view = mountAtCursor("- lineone\n    - |linetwo");
+        pressEnter(view);
+        const lines = Array.from(view.contentDOM.querySelectorAll(".cm-line")).map((el) => el.textContent);
+        expect(lines).toEqual(["•lineone", "    •", "    •linetwo"]);
+    });
+
+    it("collapses extra spacing after the marker to one space", () => {
+        const view = mountAtCursor("-   |linetwo");
+        pressEnter(view);
+        expectCursor(view, "- \n-   |linetwo");
+    });
+
+    it("keeps the rest of the built-in continuation", () => {
+        // 有序编号重排、松散列表的空行、引用层级都照旧
+        const ordered = mountAtCursor("1. |a\n2. b");
+        pressEnter(ordered);
+        expectCursor(ordered, "1. \n2. |a\n3. b");
+
+        const loose = mountAtCursor("- a\n\n- |b");
+        pressEnter(loose);
+        expectCursor(loose, "- a\n\n- \n\n- |b");
+
+        const quoted = mountAtCursor("> > |quote");
+        pressEnter(quoted);
+        expectCursor(quoted, "> > \n> > |quote");
+    });
+
+    it("is undone in a single step", () => {
+        const view = mountAtCursor("- lineone\n    - |linetwo");
+        pressEnter(view);
+        act(() => undo(view));
+        expectCursor(view, "- lineone\n    - |linetwo");
+    });
+
+    it("also applies inside nested editors such as callout bodies", () => {
+        const view = mountEditor("> [!note] Title\n> - a\n> - b\n");
+        const child = EditorView.findFromDOM(view.dom.querySelector<HTMLElement>(".pkmer-callout-content .cm-content")!)!;
+        act(() => child.dispatch({ selection: { anchor: 2 } }));
+        pressEnter(child);
+        expectCursor(child, "- \n- |a\n- b");
+    });
+
+    it.each([
+        // 行尾、正文中间、只有标记的空项：不走补丁，行为不变
+        ["- a|", "- a\n- |"],
+        ["- li|netwo", "- li\n- |netwo"],
+        ["- |", "|"],
+        ["- |\n- b", "|\n- b"],
+    ])("leaves %j to the default handling", (before, after) => {
+        const view = mountAtCursor(before);
+        pressEnter(view);
+        expectCursor(view, after);
+    });
+
+    it("leaves code blocks to the default newline", () => {
+        const view = mountAtCursor("```\n- |x\n```");
+        pressEnter(view);
+        expect(view.state.doc.toString()).toBe("```\n- \nx\n```");
+        expect(view.state.selection.main.head).toBe(7);
+    });
+});
+
 describe("Tab / Shift-Tab on blockquotes", () => {
     it("adds one nesting level and removes it again", () => {
         const view = mountAtCursor("> a|");

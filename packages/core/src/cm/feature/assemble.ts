@@ -1,5 +1,7 @@
 import { indentUnit } from "@codemirror/language";
-import { EditorState, type Extension } from "@codemirror/state";
+import { EditorState, Prec, type Extension } from "@codemirror/state";
+import { keymap } from "@codemirror/view";
+import { newlineAfterMarker } from "../formatting-commands";
 import { createMarkdownLanguageExtension } from "../markdown-syntax";
 import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSyntax } from "./feature";
 
@@ -7,10 +9,13 @@ import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSy
  * 把扩展数组装配进编辑器：
  * 先收集各功能在解析器层面的贡献（语法扩展、代码语言加载器）建好 Markdown 语言，
  * 再把扩展数组本体存进状态，供 Callout 这类会创建嵌套子编辑器的功能继承。
+ * 语言自带的 keymap 是高优先级，同优先级下先装配的先执行，
+ * 所以要先于语言补上需要抢在它前面的按键（回车紧跟标记时保留标记后的空格）。
  */
 export function assembleFeatures(extensions: readonly Extension[]): Extension {
     const { syntax, codeLanguages } = collectFeatures(extensions);
     return [
+        Prec.high(keymap.of([{ key: "Enter", run: newlineAfterMarker }])),
         createMarkdownLanguageExtension({ syntax, codeLanguages }),
         markdownSyntax.of(syntax),
         codeLanguages ? markdownCodeLanguages.of(codeLanguages) : [],

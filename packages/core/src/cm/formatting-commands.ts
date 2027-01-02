@@ -1,7 +1,8 @@
 import { isolateHistory, redo, undo } from "@codemirror/commands";
+import { insertNewlineContinueMarkup } from "@codemirror/lang-markdown";
 import { indentUnit, syntaxTree } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
-import type { ChangeSpec, Extension, Line, Text } from "@codemirror/state";
+import { ChangeSet, EditorState, Transaction } from "@codemirror/state";
+import type { ChangeSpec, Extension, Line, StateCommand, Text, TransactionSpec } from "@codemirror/state";
 import type { SyntaxNode } from "@lezer/common";
 import { EditorView, keymap } from "@codemirror/view";
 
@@ -516,5 +517,73 @@ export function continueLineOnEnter(
         selection: { anchor: sel.head + next.length },
         scrollIntoView: true,
     });
+    return true;
+}
+
+/** 在 `state` 上运行命令并截获它要派发的事务（不真正应用）；命令不处理时返回 null */
+function captureTransaction(command: StateCommand, state: EditorState): Transaction | null {
+    let captured: Transaction | null = null;
+    command({ state, dispatch: (tr) => (captured = tr) });
+    return captured;
+}
+
+/** 光标是否紧跟在行首块级标记之后：标记与光标之间只有空白，如 `- |正文`、`> |正文`、`> - [ ] |正文` */
+function caretInMarkerSpace(text: string, offset: number): boolean {
+    const p = parseBlockPrefix(text);
+    if (!p.quote && !p.listMarker) return false;
+    const bodyStart = p.lead.length + p.quote.length + p.indent.length + (p.listMarker?.length ?? 0);
+    const markerEnd = text.slice(0, bodyStart).trimEnd().length;
+    return offset > markerEnd && offset <= bodyStart;
+}
+
+/**
+ * 自带续行删掉的是光标前、标记后的空白：改成保留一个空格，其余照删。
+ * 补回的空格插在换行之前，其后的内容与光标顺延一位；不是这种删空白的变化则返回 null（原样派发）。
+ */
+function keepMarkerSpace(tr: Transaction, pos: number): TransactionSpec | null {
+    const line = tr.startState.doc.lineAt(pos);
+    let newlineAt: number | null = null;
+    tr.changes.iterChanges((fromA, toA, fromB, _toB, inserted) => {
+        if (
+            toA === pos &&
+            fromA < toA &&
+            !/\S/.test(line.text.slice(fromA - line.from, toA - line.from)) &&
+            inserted.sliceString(0, 1) === "\n"
+        ) {
+            newlineAt = fromB;
+        }
+    });
+    if (newlineAt === null) return null;
+
+    const space = ChangeSet.of({ from: newlineAt, insert: " " }, tr.newDoc.length);
+    return {
+        changes: tr.changes.compose(space),
+        selection: tr.selection?.map(space),
+        effects: tr.effects,
+        scrollIntoView: tr.scrollIntoView,
+        userEvent: tr.annotation(Transaction.userEvent),
+    };
+}
+
+/**
+ * 回车时给 CodeMirror 自带的列表 / 引用续行打补丁：光标紧跟在行首标记之后（如 `- |正文`）时，
+ * 自带续行会把标记后的空白一并删掉，留下 `-` 这样的残缺标记。这里先于它接管：仍调用自带续行
+ * （引用层级、有序编号、任务标记都照旧），只把它删掉的空白补回一个空格，然后一次派发。
+ * 行尾与正文中间不处理，返回 false 交给后续按键。
+ * 语言的 keymap 是高优先级且先于功能装配，所以本命令也必须以 `Prec.high` 装在语言之前才轮得到。
+ */
+export function newlineAfterMarker(view: EditorView): boolean {
+    if (view.composing) return false;
+    const sel = view.state.selection.main;
+    if (!sel.empty) return false;
+    const line = view.state.doc.lineAt(sel.head);
+    // 行尾（含只有标记的空项）不走这里：自带续行对空项有自己的退出逻辑
+    if (sel.head === line.to || !caretInMarkerSpace(line.text, sel.head - line.from)) return false;
+
+    const tr = captureTransaction(insertNewlineContinueMarkup, view.state);
+    if (!tr) return false;
+    const fixed = keepMarkerSpace(tr, sel.head);
+    if (fixed) view.dispatch(fixed);
+    else view.dispatch(tr);
     return true;
 }
