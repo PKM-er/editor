@@ -272,6 +272,78 @@ describe("Enter right after a list / quote marker", () => {
     });
 });
 
+describe("Enter on an empty list item", () => {
+    it.each([
+        // 第一项与非第一项一致：空项回车直接退出列表，不在上方补空行把紧凑列表撑成松散列表
+        ["- a\n- |", "- a\n|"],
+        ["* a\n* |", "* a\n|"],
+        ["1. a\n2. |", "1. a\n|"],
+        ["- [ ] a\n- [ ] |", "- [ ] a\n|"],
+        ["- [x] a\n- [ ] |", "- [x] a\n|"],
+        ["> - a\n> - |", "> - a\n> |"],
+    ])("exits the list from the empty item in %j", (before, after) => {
+        const view = mountAtCursor(before);
+        expect(pressEnter(view)).toBe(false);
+        expectCursor(view, after);
+    });
+
+    it("does not insert an extra line when leaving the list", () => {
+        // 续行后再回车：空项退出列表，光标停在原行的位置，不会多出一行
+        const view = mountAtCursor("- a|");
+        pressEnter(view);
+        expectCursor(view, "- a\n- |");
+        pressEnter(view);
+        expectCursor(view, "- a\n|");
+    });
+
+    it.each([
+        ["- a\n- |\n- b", "- a\n|\n- b"],
+        ["1. a\n2. |\n3. b", "1. a\n|\n2. b"],
+    ])("exits the list in the middle of %j", (before, after) => {
+        const view = mountAtCursor(before);
+        pressEnter(view);
+        expectCursor(view, after);
+    });
+
+    it("keeps the following paragraph out of the list", () => {
+        const view = mountAtCursor("- a\n- |\npara");
+        pressEnter(view);
+        expectCursor(view, "- a\n|\npara");
+    });
+
+    it("still dedents an indented empty item one level at a time", () => {
+        const view = mountAtCursor("- a\n    - b\n    - |");
+        pressEnter(view);
+        expectCursor(view, "- a\n    - b\n- |");
+        pressEnter(view);
+        expectCursor(view, "- a\n    - b\n|");
+    });
+
+    it.each([["- |", "|"], ["- |\n- b", "|\n- b"]])("still clears the empty first item in %j", (before, after) => {
+        const view = mountAtCursor(before);
+        pressEnter(view);
+        expectCursor(view, after);
+    });
+
+    it("is undone in a single step", () => {
+        const view = mountAtCursor("- a\n- |");
+        pressEnter(view);
+        expectCursor(view, "- a\n|");
+        act(() => undo(view));
+        expectCursor(view, "- a\n- |");
+    });
+
+    it("also applies inside nested editors such as callout bodies", () => {
+        const view = mountEditor("> [!note] Title\n> - a\n> - b\n");
+        const child = EditorView.findFromDOM(view.dom.querySelector<HTMLElement>(".pkmer-callout-content .cm-content")!)!;
+        act(() => child.dispatch({ selection: { anchor: child.state.doc.length } }));
+        pressEnter(child);
+        expectCursor(child, "- a\n- b\n- |");
+        pressEnter(child);
+        expectCursor(child, "- a\n- b\n|");
+    });
+});
+
 describe("Tab / Shift-Tab on blockquotes", () => {
     it("adds one nesting level and removes it again", () => {
         const view = mountAtCursor("> a|");

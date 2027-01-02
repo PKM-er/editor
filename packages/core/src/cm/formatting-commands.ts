@@ -1,5 +1,5 @@
 import { isolateHistory, redo, undo } from "@codemirror/commands";
-import { insertNewlineContinueMarkup } from "@codemirror/lang-markdown";
+import { insertNewlineContinueMarkupCommand } from "@codemirror/lang-markdown";
 import { indentUnit, syntaxTree } from "@codemirror/language";
 import { ChangeSet, EditorState, Transaction } from "@codemirror/state";
 import type { ChangeSpec, Extension, Line, StateCommand, Text, TransactionSpec } from "@codemirror/state";
@@ -566,6 +566,14 @@ function keepMarkerSpace(tr: Transaction, pos: number): TransactionSpec | null {
 }
 
 /**
+ * 语言自带的回车续行，关掉了它的一个默认行为：紧凑列表的第二个空项回车时不是退出列表，
+ * 而是把这一项往下挪一行、在上方补一个空行把列表撑成松散列表。关掉后空列表项回车一律退出
+ * 当前列表（有缩进则退一级），与 Obsidian 一致。
+ * `markdown()` 不会把该配置透传给自带的 keymap，所以要以同样的高优先级装在语言之前（见 assembleFeatures）。
+ */
+export const continueMarkupOnEnter: StateCommand = insertNewlineContinueMarkupCommand({ nonTightLists: false });
+
+/**
  * 回车时给 CodeMirror 自带的列表 / 引用续行打补丁：光标紧跟在行首标记之后（如 `- |正文`）时，
  * 自带续行会把标记后的空白一并删掉，留下 `-` 这样的残缺标记。这里先于它接管：仍调用自带续行
  * （引用层级、有序编号、任务标记都照旧），只把它删掉的空白补回一个空格，然后一次派发。
@@ -577,10 +585,10 @@ export function newlineAfterMarker(view: EditorView): boolean {
     const sel = view.state.selection.main;
     if (!sel.empty) return false;
     const line = view.state.doc.lineAt(sel.head);
-    // 行尾（含只有标记的空项）不走这里：自带续行对空项有自己的退出逻辑
+    // 行尾（含只有标记的空项）不走这里：交给同一 keymap 里紧随其后的 continueMarkupOnEnter
     if (sel.head === line.to || !caretInMarkerSpace(line.text, sel.head - line.from)) return false;
 
-    const tr = captureTransaction(insertNewlineContinueMarkup, view.state);
+    const tr = captureTransaction(continueMarkupOnEnter, view.state);
     if (!tr) return false;
     const fixed = keepMarkerSpace(tr, sel.head);
     if (fixed) view.dispatch(fixed);
