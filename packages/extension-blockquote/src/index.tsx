@@ -5,6 +5,7 @@ import {
     defineFeature,
     formatStateContributors,
     inlineNodeHandlers,
+    shiftBlockLevel,
     slashCommands,
     unwrapLinePrefixOnBackspace,
     type EditorFeature,
@@ -61,7 +62,8 @@ export function toggleBlockquote(view: EditorView): void {
 }
 
 /**
- * 引用块：`> ` 前缀所见即所得、回车续行（空行再回车退出）、行首退格取消引用。
+ * 引用块：`> ` 前缀所见即所得、回车续行（空行再回车退出）、行首退格取消引用、
+ * Tab / Shift-Tab 增减一层 `>`（引用里的列表按列表缩进处理）。
  */
 export function blockquote(): EditorFeature {
     return defineFeature("blockquote", {
@@ -99,6 +101,11 @@ export function blockquote(): EditorFeature {
                 {
                     key: "Backspace",
                     run: (view) => unwrapLinePrefixOnBackspace(view, (text) => text.match(/^(\s*>\s?)/)),
+                },
+                {
+                    key: "Tab",
+                    run: (view) => shiftBlockLevel(view, (prefix) => prefix.quote !== "", 1),
+                    shift: (view) => shiftBlockLevel(view, (prefix) => prefix.quote !== "", -1),
                 },
             ]),
             slashCommands.of([

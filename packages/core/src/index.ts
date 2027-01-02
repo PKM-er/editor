@@ -26,14 +26,21 @@ export { createLivePreviewExtension } from "./cm/live-preview";
 export type { LivePreviewCallbacks } from "./cm/live-preview";
 export { createInlinePairGuardKeymap } from "./cm/inline-pair-guard";
 export {
+    codeIndentKeymap,
     continueLineOnEnter,
+    DEFAULT_TAB_SIZE,
+    indentCodeLines,
     indentSelectedLines,
+    indentSettings,
     insertBlockSnippet,
+    parseBlockPrefix,
     runRedo,
     runUndo,
+    shiftBlockLevel,
     toggleInlineWrap,
     unwrapLinePrefixOnBackspace,
 } from "./cm/formatting-commands";
+export type { BlockPrefix } from "./cm/formatting-commands";
 export { positionOverlay, selectedTextBounds, useOverlayPosition } from "./cm/overlay-position";
 
 // 历史内容（ProseMirror JSON 等）的归一化属于宿主：宿主通过 configureEditorHost 注入 toMarkdown / fromMarkdown。

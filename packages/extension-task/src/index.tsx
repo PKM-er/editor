@@ -5,6 +5,7 @@ import {
     defineFeature,
     formatStateContributors,
     lineScanHandlers,
+    shiftBlockLevel,
     slashCommands,
     toolbarItems,
     unwrapLinePrefixOnBackspace,
@@ -21,6 +22,7 @@ export interface TaskOptions {
 
 const TASK_LINE = /^(\s*)([-*+]\s+)(\[[ xX]\])(\s+)(.*)$/;
 const TASK_PREFIX = /^(\s*[-*+]\s+\[[ xX]\]\s+)/;
+const TASK_MARKER = /^[-*+]\s+\[[ xX]\]\s+/;
 
 class TaskCheckboxWidget extends WidgetType {
     constructor(
@@ -199,6 +201,12 @@ export function task(options: TaskOptions = {}): EditorFeature {
                 {
                     key: "Backspace",
                     run: (view) => unwrapLinePrefixOnBackspace(view, (text) => text.match(TASK_PREFIX)),
+                },
+                {
+                    key: "Tab",
+                    run: (view) => shiftBlockLevel(view, (prefix) => TASK_MARKER.test(prefix.listMarker ?? ""), 1),
+                    shift: (view) =>
+                        shiftBlockLevel(view, (prefix) => TASK_MARKER.test(prefix.listMarker ?? ""), -1),
                 },
             ]),
             toolbarItems.of([

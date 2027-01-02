@@ -1,9 +1,11 @@
-// 跨包集成测试共用的装配：与 <pkmerEditor extensions={...}> 一致的方式挂一个裸 CodeMirror 视图。
+// 跨包集成测试共用的装配：与 <PkmerEditor extensions={...}> 一致的方式挂一个裸 CodeMirror 视图。
 import { EditorState, type Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import {
     assembleFeatures,
+    codeIndentKeymap,
     createLivePreviewExtension,
+    indentSettings,
     pkmerCmTheme,
     pkmerSyntaxHighlighting,
     type EditorFeature,
@@ -61,10 +63,12 @@ export function mountFeatureView(doc: string, features: readonly EditorFeature[]
         state: EditorState.create({
             doc,
             extensions: [
+                indentSettings(),
                 assembleFeatures(features),
                 pkmerSyntaxHighlighting,
                 pkmerCmTheme,
                 createLivePreviewExtension(),
+                codeIndentKeymap,
                 ...extra,
             ],
         }),

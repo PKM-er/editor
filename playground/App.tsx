@@ -67,6 +67,7 @@ function App() {
     const [isDark, setIsDark] = useState(true);
     const [samplesOpen, setSamplesOpen] = useState(false);
     const [copyResult, setCopyResult] = useState<CopyResult | null>(null);
+    const [tabSize, setTabSize] = useState(4);
     const copyRequest = useRef(0);
 
     // Apply the theme to the body so portaled editor controls inherit it too.
@@ -170,6 +171,20 @@ function App() {
                             <h2 id="playground-editor-title">所见即所得</h2>
                             <p>在渲染后的内容中直接编辑</p>
                         </div>
+                        <label className="playground-tab-size">
+                            Tab 缩进
+                            <select
+                                aria-label="Tab 缩进宽度"
+                                value={tabSize}
+                                onChange={(event) => setTabSize(Number(event.currentTarget.value))}
+                            >
+                                {[2, 4, 8].map((size) => (
+                                    <option key={size} value={size}>
+                                        {size} 格
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
                     </div>
                     <PkmerEditor
                         ref={editorRef}
@@ -179,6 +194,7 @@ function App() {
                             if (editorRef.current) updateMarkdown(editorRef.current.getMarkdown());
                         }}
                         readonly={false}
+                        tabSize={tabSize}
                         extensions={extensions}
                         className="playground-editor"
                     />

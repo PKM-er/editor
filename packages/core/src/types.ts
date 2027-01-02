@@ -42,6 +42,11 @@ export interface PkmerEditorProps {
     // 只读态切换回调（配合 allowDoubleClickToEdit 让外层卡片同步展示工具栏/保存条）
     onReadonlyChange?: (readonly: boolean) => void;
     /**
+     * Tab 每级缩进的空格数，默认 4。列表 / 引用的 Tab 与 Shift-Tab、代码块缩进、回车自动缩进、
+     * `Mod-]` / `Mod-[` 与工具栏缩进按钮都跟随这个值；运行时修改原地生效，不重建编辑器。
+     */
+    tabSize?: number;
+    /**
      * 要安装的功能：`bold()`、`table()`、`toolbar()` 等工厂的返回值，也可以混入任意 CodeMirror 扩展。
      * 数组引用变化时会原地重配；传入回调等易变选项时请用 useMemo 稳定数组引用。
      */

@@ -1,4 +1,5 @@
-import type { EditorState, Extension } from "@codemirror/state";
+import { indentUnit } from "@codemirror/language";
+import { EditorState, type Extension } from "@codemirror/state";
 import { createMarkdownLanguageExtension } from "../markdown-syntax";
 import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSyntax } from "./feature";
 
@@ -21,7 +22,12 @@ export function assembleFeatures(extensions: readonly Extension[]): Extension {
 /**
  * 嵌套子编辑器（如 Callout 正文）应安装的扩展：与父编辑器完全一致的功能集合，
  * 包括同一套 Markdown 解析器配置。调用方只需再补上自己的编排层（live preview 等）。
+ * 缩进配置（tabSize）排在最前，让子编辑器与父编辑器保持一致。
  */
 export function inheritedFeatureExtensions(state: EditorState): Extension {
-    return assembleFeatures(state.facet(inheritedExtensions));
+    return [
+        indentUnit.of(state.facet(indentUnit)),
+        EditorState.tabSize.of(state.facet(EditorState.tabSize)),
+        assembleFeatures(state.facet(inheritedExtensions)),
+    ];
 }

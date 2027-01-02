@@ -7,6 +7,7 @@ import {
     formatStateContributors,
     indentSelectedLines,
     lineScanHandlers,
+    shiftBlockLevel,
     slashCommands,
     toolbarItems,
     unwrapLinePrefixOnBackspace,
@@ -107,7 +108,8 @@ export function toggleList(view: EditorView, kind: "bullet" | "ordered"): void {
 }
 
 /**
- * 无序 / 有序列表：圆点所见即所得、回车自动续行（空项再回车退出）、行首退格解包、缩进按钮。
+ * 无序 / 有序列表：圆点所见即所得、回车自动续行（空项再回车退出）、行首退格解包、
+ * Tab / Shift-Tab 缩进与减少缩进（任务行与引用里的列表同样生效）、缩进按钮。
  */
 export function list(): EditorFeature {
     return defineFeature("list", {
@@ -154,6 +156,11 @@ export function list(): EditorFeature {
                         unwrapLinePrefixOnBackspace(view, (text) =>
                             TASK_LINE.test(text) ? null : text.match(/^(\s*[-*+]\s+)/),
                         ) || unwrapLinePrefixOnBackspace(view, (text) => text.match(/^(\s*\d+\.\s+)/)),
+                },
+                {
+                    key: "Tab",
+                    run: (view) => shiftBlockLevel(view, (prefix) => prefix.listMarker !== null, 1),
+                    shift: (view) => shiftBlockLevel(view, (prefix) => prefix.listMarker !== null, -1),
                 },
             ]),
             toolbarItems.of([

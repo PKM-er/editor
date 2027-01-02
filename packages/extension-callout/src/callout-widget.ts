@@ -2,6 +2,7 @@ import { EditorState } from "@codemirror/state";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { EditorView, keymap, placeholder as cmPlaceholder, WidgetType } from "@codemirror/view";
 import {
+    codeIndentKeymap,
     createLivePreviewExtension,
     exitBlockToEditor,
     inheritedFeatureExtensions,
@@ -362,6 +363,7 @@ export class CalloutBlockEditorWidget extends WidgetType {
                       ...nestedExts,
                       cmPlaceholder(isEn ? "Write callout content..." : "输入 Callout 内容..."),
                       childNavKeymap,
+                      codeIndentKeymap,
                       keymap.of([...defaultKeymap, ...historyKeymap]),
                       EditorView.updateListener.of((update) => {
                           if (update.focusChanged) {

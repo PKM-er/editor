@@ -11,6 +11,7 @@ import { createLivePreviewExtension } from "./live-preview";
 import { showEditorContextMenu } from "./context-menu-registry";
 import { assembleFeatures } from "./feature/assemble";
 import { editorToast, shellSlots, type ShellSlot } from "./feature/ui-facets";
+import { codeIndentKeymap, indentSettings } from "./formatting-commands";
 
 const NO_EXTENSIONS: readonly Extension[] = [];
 const NO_SLOTS: readonly ShellSlot[] = [];
@@ -79,6 +80,7 @@ export const CmMarkdownEditor = React.memo(
             editable: Compartment;
             livePreview: Compartment;
             editingExtras: Compartment;
+            indent: Compartment;
         } | null>(null);
         if (!compartmentsRef.current) {
             compartmentsRef.current = {
@@ -86,6 +88,7 @@ export const CmMarkdownEditor = React.memo(
                 editable: new Compartment(),
                 livePreview: new Compartment(),
                 editingExtras: new Compartment(),
+                indent: new Compartment(),
             };
         }
 
@@ -160,6 +163,8 @@ export const CmMarkdownEditor = React.memo(
                     EditorView.lineWrapping,
                     pkmerSyntaxHighlighting,
                     pkmerCmTheme,
+                    // 排在功能之前：tabSize 以宿主配置为准，优先于 extensions 里可能混入的 indentUnit
+                    comps.indent.of(indentSettings(props.tabSize)),
                     comps.features.of(assembleFeatures(startExtensions)),
                     comps.editable.of(startReadonly ? readonlyAttributes : editableAttributes),
                     comps.livePreview.of(createLivePreviewExtension({ readonly: startReadonly })),
@@ -212,6 +217,14 @@ export const CmMarkdownEditor = React.memo(
             view.dispatch({ effects: comps.features.reconfigure(assembleFeatures(next)) });
             if (!readonlyRef.current) setUpdateTick((n) => n + 1);
         }, [props.extensions]);
+
+        // props.tabSize 变化：原地重配缩进 Compartment
+        useEffect(() => {
+            const view = viewRef.current;
+            const comps = compartmentsRef.current;
+            if (!view || !comps) return;
+            view.dispatch({ effects: comps.indent.reconfigure(indentSettings(props.tabSize)) });
+        }, [props.tabSize]);
 
         // 只读 ↔ 可编辑 Compartment 原地热切换（绝不重建 EditorView 实例，零闪烁！）
         useEffect(() => {
@@ -591,6 +604,8 @@ function buildEditingExtrasExtensions(
         cmPlaceholder(placeholderText),
         shortcutKeymap,
         ...(extraShortcuts.length > 0 ? [keymap.of(extraShortcuts)] : []),
+        // 代码块内的 Tab / Shift-Tab；列表、引用的 Tab 由各功能自己处理，它们会避开代码块
+        codeIndentKeymap,
         editingKeys,
         EditorView.domEventHandlers({
             contextmenu(event, v) {

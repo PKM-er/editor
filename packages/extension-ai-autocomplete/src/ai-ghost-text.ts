@@ -1,4 +1,4 @@
-import { Extension, StateEffect, StateField } from "@codemirror/state";
+import { Extension, Prec, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, keymap, ViewPlugin, ViewUpdate, WidgetType } from "@codemirror/view";
 import type { AiAutocompleteResolvedContext, AiAutocompleteSuggestionResult } from "./types";
 
@@ -226,5 +226,6 @@ export function createCmAiAutocompleteExtension(optionsRef: {
         },
     );
 
-    return [ghostTextField, acceptKeymap, runnerPlugin];
+    // 有建议时 Tab 必须优先于列表 / 引用的缩进键位，无论宿主把功能排在 extensions 的哪个位置
+    return [ghostTextField, Prec.high(acceptKeymap), runnerPlugin];
 }
