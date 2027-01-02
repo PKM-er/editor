@@ -81,6 +81,7 @@ interface CalloutWidgetInternalState {
     rootEl: HTMLElement;
     iconBtn: HTMLButtonElement | null;
     syncTitle: (data: ParsedMarkdownCallout) => void;
+    beginTitleEditing: () => void;
     foldBtn: HTMLButtonElement;
     bodyWrap: HTMLElement;
     childView: EditorView;
@@ -89,6 +90,33 @@ interface CalloutWidgetInternalState {
 }
 
 const activeCalloutWidgets = new WeakMap<HTMLElement, CalloutWidgetInternalState>();
+
+/** Move the caret from the replaced Markdown into the title of a newly typed Callout. */
+export const focusTypedCalloutTitle = EditorView.updateListener.of(
+    ({ view, state, docChanged, transactions, changes }) => {
+        if (!docChanged || !view.hasFocus || view.composing || state.readOnly || !state.facet(EditorView.editable))
+            return;
+        const { main, ranges } = state.selection;
+        if (ranges.length !== 1 || !main.empty) return;
+        const line = state.doc.lineAt(main.head);
+        if (main.head !== line.to || !line.text.endsWith("]")) return;
+        if (!transactions.some((tr) => tr.docChanged && tr.isUserEvent("input.type"))) return;
+
+        let typedClosingBracket = false;
+        changes.iterChangedRanges((_fromA, _toA, fromB, toB) => {
+            if (fromB <= line.to - 1 && toB === line.to) typedClosingBracket = true;
+        });
+        if (!typedClosingBracket) return;
+
+        // The listener runs after CodeMirror draws the replacement. Look up the exact block
+        // at the header start, not just the first callout with the same title or type.
+        const { node, offset } = view.domAtPos(line.from);
+        const root = node.childNodes.item(offset);
+        if (!(root instanceof HTMLElement)) return;
+        const widget = activeCalloutWidgets.get(root);
+        if (widget?.from === line.from && !widget.data.title) widget.beginTitleEditing();
+    },
+);
 
 /**
  * Obsidian 原生标准 Callout 所见即所得块内编辑器（CM6 Block Widget + 嵌套子 CM6 Live Preview）：
@@ -394,6 +422,7 @@ export class CalloutBlockEditorWidget extends WidgetType {
             rootEl: root,
             iconBtn,
             syncTitle,
+            beginTitleEditing,
             foldBtn,
             bodyWrap,
             childView,

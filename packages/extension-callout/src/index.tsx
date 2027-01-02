@@ -13,7 +13,12 @@ import {
 } from "@pkmer/extension-core";
 import { calloutContextMenu } from "./context-menu";
 import { OBSIDIAN_CALLOUT_SPECS } from "./callout-helper";
-import { CalloutBlockEditorWidget, parseMarkdownCallout, serializeMarkdownCallout } from "./callout-widget";
+import {
+    CalloutBlockEditorWidget,
+    focusTypedCalloutTitle,
+    parseMarkdownCallout,
+    serializeMarkdownCallout,
+} from "./callout-widget";
 
 export { CalloutBlockEditorWidget, parseMarkdownCallout, serializeMarkdownCallout } from "./callout-widget";
 export type { ParsedMarkdownCallout } from "./callout-widget";
@@ -79,6 +84,7 @@ export function callout(): EditorFeature {
     return defineFeature("callout", {
         extension: [
             blockMatchers.of([matchCallout]),
+            focusTypedCalloutTitle,
             contextMenuProviders.of([
                 { id: "builtin-callout-menu", scope: "callout", priority: 10, provider: calloutContextMenu },
             ]),
