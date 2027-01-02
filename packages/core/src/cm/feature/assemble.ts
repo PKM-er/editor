@@ -1,7 +1,7 @@
 import { indentUnit } from "@codemirror/language";
 import { EditorState, Prec, type Extension } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
-import { continueMarkupOnEnter, newlineAfterMarker } from "../formatting-commands";
+import { continueMarkupOnEnter, newlineAfterMarker, runNewlineHandlers } from "../formatting-commands";
 import { createMarkdownLanguageExtension } from "../markdown-syntax";
 import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSyntax } from "./feature";
 
@@ -10,7 +10,8 @@ import { collectFeatures, inheritedExtensions, markdownCodeLanguages, markdownSy
  * 先收集各功能在解析器层面的贡献（语法扩展、代码语言加载器）建好 Markdown 语言，
  * 再把扩展数组本体存进状态，供 Callout 这类会创建嵌套子编辑器的功能继承。
  * 语言自带的 keymap 是高优先级，同优先级下先装配的先执行，
- * 所以要先于语言补上需要抢在它前面的按键：回车紧跟标记时保留标记后的空格、
+ * 所以要先于语言补上需要抢在它前面的按键：功能声明、必须先于自带续行的回车命令
+ * （如空引用行退出引用）、回车紧跟标记时保留标记后的空格、
  * 以及替换自带续行的 continueMarkupOnEnter（空列表项回车退出列表）。
  */
 export function assembleFeatures(extensions: readonly Extension[]): Extension {
@@ -18,6 +19,7 @@ export function assembleFeatures(extensions: readonly Extension[]): Extension {
     return [
         Prec.high(
             keymap.of([
+                { key: "Enter", run: runNewlineHandlers },
                 { key: "Enter", run: newlineAfterMarker },
                 { key: "Enter", run: continueMarkupOnEnter },
             ]),

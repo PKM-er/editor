@@ -29,7 +29,10 @@ export interface InlineNodeContext {
     readonly entries: InlineDecoEntry[];
 }
 
-/** 返回 `false` 表示不再深入该节点的子节点（例如代码块内部不应再做行内渲染） */
+/**
+ * 返回 `false` 表示不再深入该节点的子节点（例如代码块内部不应再做行内渲染）。
+ * 同一种节点可以有多个功能处理：全部执行，只要有任一个返回 `false` 就不深入。
+ */
 export type InlineNodeHandler = (ctx: InlineNodeContext) => boolean | void;
 
 export interface InlineNodeSpec {

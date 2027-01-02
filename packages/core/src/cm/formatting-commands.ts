@@ -1,7 +1,7 @@
 import { isolateHistory, redo, undo } from "@codemirror/commands";
 import { insertNewlineContinueMarkupCommand } from "@codemirror/lang-markdown";
 import { indentUnit, syntaxTree } from "@codemirror/language";
-import { ChangeSet, EditorState, Transaction } from "@codemirror/state";
+import { ChangeSet, EditorState, Facet, Transaction } from "@codemirror/state";
 import type { ChangeSpec, Extension, Line, StateCommand, Text, TransactionSpec } from "@codemirror/state";
 import type { SyntaxNode } from "@lezer/common";
 import { EditorView, keymap } from "@codemirror/view";
@@ -297,8 +297,9 @@ const VERBATIM_BLOCKS = new Set(["FencedCode", "CodeBlock", "CodeText", "Comment
 /**
  * 该位置所在的"原样内容块"（依据当前语法树）：围栏代码块、缩进代码块、HTML 块或注释。
  * 这些块里的 `- x`、`> x` 都是普通字符，不能按列表 / 引用处理。
+ * 返回块类型的节点名，不在其中时为 null。
  */
-function verbatimBlockAt(state: EditorState, pos: number): string | null {
+export function verbatimBlockAt(state: EditorState, pos: number): string | null {
     let node: SyntaxNode | null = syntaxTree(state).resolveInner(pos, 1);
     while (node) {
         if (VERBATIM_BLOCKS.has(node.name)) return node.name;
@@ -572,6 +573,24 @@ function keepMarkerSpace(tr: Transaction, pos: number): TransactionSpec | null {
  * `markdown()` 不会把该配置透传给自带的 keymap，所以要以同样的高优先级装在语言之前（见 assembleFeatures）。
  */
 export const continueMarkupOnEnter: StateCommand = insertNewlineContinueMarkupCommand({ nonTightLists: false });
+
+export type NewlineHandler = (view: EditorView) => boolean;
+
+/**
+ * 要抢在语言自带的回车续行之前处理的回车命令。功能通过这个 Facet 声明，编排层把它们装在
+ * 高优先级 keymap 的最前面（见 assembleFeatures）；命令不处理时返回 false，交给后续的续行。
+ */
+export const newlineHandlers = Facet.define<readonly NewlineHandler[], readonly NewlineHandler[]>({
+    combine: (handlers) => handlers.flat(),
+});
+
+/** 依次询问各功能声明的回车命令，第一个处理的生效 */
+export function runNewlineHandlers(view: EditorView): boolean {
+    for (const handle of view.state.facet(newlineHandlers)) {
+        if (handle(view)) return true;
+    }
+    return false;
+}
 
 /**
  * 回车时给 CodeMirror 自带的列表 / 引用续行打补丁：光标紧跟在行首标记之后（如 `- |正文`）时，

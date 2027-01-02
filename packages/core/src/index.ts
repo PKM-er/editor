@@ -33,14 +33,17 @@ export {
     indentSelectedLines,
     indentSettings,
     insertBlockSnippet,
+    newlineHandlers,
     parseBlockPrefix,
+    runNewlineHandlers,
     runRedo,
     runUndo,
     shiftBlockLevel,
     toggleInlineWrap,
     unwrapLinePrefixOnBackspace,
+    verbatimBlockAt,
 } from "./cm/formatting-commands";
-export type { BlockPrefix } from "./cm/formatting-commands";
+export type { BlockPrefix, NewlineHandler } from "./cm/formatting-commands";
 export { positionOverlay, selectedTextBounds, useOverlayPosition } from "./cm/overlay-position";
 
 // 历史内容（ProseMirror JSON 等）的归一化属于宿主：宿主通过 configureEditorHost 注入 toMarkdown / fromMarkdown。

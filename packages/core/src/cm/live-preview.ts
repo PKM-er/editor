@@ -131,8 +131,14 @@ function buildInlineDecorations(view: EditorView, readOnly: boolean): BuiltInlin
                 }
 
                 const handlers = handlersByNode.get(node.name);
-                if (handlers?.some((handle) => handle({ view, state, readOnly, node, entries }) === false)) {
-                    return false;
+                if (handlers) {
+                    // 多个功能可能认识同一种节点：全部执行，任一返回 false 才不深入其子节点
+                    const ctx = { view, state, readOnly, node, entries };
+                    let descend = true;
+                    for (const handle of handlers) {
+                        if (handle(ctx) === false) descend = false;
+                    }
+                    if (!descend) return false;
                 }
                 // 代码块内部的 `**`、`- [ ]` 等都是普通字符，不再深入做行内渲染
                 return isFencedCode ? false : undefined;
@@ -220,6 +226,8 @@ function createInlineLivePlugin(readOnly: boolean) {
                     update.docChanged ||
                     update.selectionSet ||
                     update.viewportChanged ||
+                    // The background parser can publish a new tree without any document or viewport change.
+                    syntaxTree(update.startState) !== syntaxTree(update.state) ||
                     update.startState.facet(inlineNodeHandlers) !== update.state.facet(inlineNodeHandlers) ||
                     update.startState.facet(lineScanHandlers) !== update.state.facet(lineScanHandlers)
                 ) {

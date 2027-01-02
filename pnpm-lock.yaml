@@ -381,6 +381,9 @@ importers:
         specifier: ^19.0.0
         version: 19.3.1
     devDependencies:
+      '@codemirror/language':
+        specifier: ^6.13.1
+        version: 6.13.1
       '@codemirror/view':
         specifier: ^6.44.3
         version: 6.44.5
